@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Destino">
 <title>Destino Aeldari · Cruzada</title>
 <style>
 /* Cuatro temas. El oscuro es el de siempre; claro, aeldari y marfil se eligen en el selector de arriba */
@@ -606,6 +609,22 @@ cargar(); document.getElementById('fx-h').innerHTML = fenixSVG(); pintar(); pint
 document.getElementById('i-jug').value = E.jugador;
 document.getElementById('i-fuerza').value = E.fuerza;
 document.getElementById('i-notas').value = E.notas;
+
+/* ═══ Service worker ═══
+   Lo que hace que la herramienta funcione sin conexión en el iPad.
+
+   El sw.js vive en la RAÍZ del repo Wh-dados, un nivel por encima de esta
+   carpeta: su alcance es /Wh-dados/, así que cubre también Cruzada/. Por eso
+   se registra con '../sw.js' y no hace falta un worker propio aquí.
+
+   Sin este registro, abrir esta herramienta en un iPad limpio NO guardaba
+   nada: el único que instalaba el worker era lanzador_dados_v6.html, así que
+   había que pasar antes por el lanzador sin saberlo.
+
+   Abierta como archivo local (o desde «Herramientas reales/») no hay ningún
+   sw.js al lado: el 404 se lo traga el .catch y no pasa nada, porque en ese
+   caso el archivo ya está en el dispositivo y no necesita caché. */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
 </script>
 </body>
 </html>

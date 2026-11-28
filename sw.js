@@ -1,75 +1,58 @@
-// Service worker del LANZADOR SUELTO.
+// Service worker del repo Wh-dados (https://github.com/LeoGG37/Wh-dados).
 //
-// OJO: hay otro sw.js en Herramientas/, que cachea las cinco herramientas.
-// Éste es la copia reducida que acompaña al lanzador cuando se publica solo,
-// con los dos archivos en la misma carpeta. No son intercambiables.
+// ────────────────────────────────────────────────────────────────────────────
+// SU SITIO ES LA RAÍZ DEL REPO, al lado de lanzador_dados_v6.html.
+// No es el mismo archivo que «Lanzador de dados/sw.js» del proyecto local ni
+// que «Herramientas/sw.js»: aquel cubre una carpeta con dos archivos, éste
+// cubre el sitio publicado entero. No son intercambiables.
+// ────────────────────────────────────────────────────────────────────────────
+//
+// ALCANCE: un service worker intercepta de SU carpeta hacia abajo. Al vivir en
+// la raíz de /Wh-dados/, este cubre también /Wh-dados/Cruzada/, así que las
+// herramientas de Cruzada NO necesitan un worker propio: les basta con
+// registrar '../sw.js', y desde el 28/11/2026 lo hacen las dos.
 //
 // ESTRATEGIA: primero la red, la caché como respaldo.
+// Con conexión siempre se ve lo último recién subido a GitHub; sin conexión,
+// lo último que se guardó. Al contrario servía copias viejas para siempre.
 //
-// La versión anterior hacía lo contrario (caché primero) y daba un problema
-// serio: una vez guardada una herramienta, el navegador servía esa copia para
-// siempre. Subías una corrección a GitHub, abrías la herramienta en el iPad y
-// seguías viendo la versión vieja sin ninguna señal de que algo iba mal.
-//
-// Ahora, con conexión siempre ves lo último y la caché se actualiza sola. Sin
-// conexión tiras de lo último que se guardó.
+// HISTORIA: el diario de cambios del lanzador v6 está en el proyecto local,
+// en «Lanzador de dados/HISTORIAL.md». Aquí solo lo que afecta a la caché.
 
-// Subir este número obliga a tirar la caché anterior. Hay que hacerlo SIEMPRE
-// que se añada o se borre una herramienta, y también cuando se corrija una que
-// ya está en la lista: si no, los dispositivos que ya la tengan guardada pueden
-// seguir sirviendo la copia vieja sin avisar.
+// ─── Nombre de la caché ───
+// Subir el número SIEMPRE que se añada, se borre o se corrija una herramienta
+// de la lista: si no, un iPad que ya la tenga guardada puede seguir sirviendo
+// la copia vieja sin avisar.
 //
-// v9  → los lanzadores se movieron a su subcarpeta (las rutas viejas de la raíz
-//       seguían guardadas).
-// v10 → limpieza del 03/11/2026: se borraron cuatro herramientas de la lista.
-// v11 → correcciones de reglas del v6 del 04/11/2026 (el 6 al herir, el daño
-//       guardado en el historial y los golpes sostenidos X).
-// v12 → el panel de arma nueva del v6 pierde la pregunta de quién la lleva y
-//       el contador de miniaturas (04/11/2026).
-// v13 → el cajón del v6 sale por la derecha y el historial se va a su propia
-//       pantalla (04/11/2026).
-// v14 → los atributos del arma pasan a una fila de desplegables (04/11/2026).
-// v15 → el v6 entiende NdM+K, así que hay daño D3+1, D6+1, D6+2 y D6+3
-//       (04/11/2026). Antes «D6+1» se resolvía en silencio como daño 1.
-// v16 → pie nuevo en la pantalla de resultado del v6: «Nueva tirada», ⇄ y
-//       «Repetir» en vez del antiguo «Editar» (04/11/2026).
-// v17 → habilidades de arma en el v6: las 6 fijas en el arma y las 8
-//       situacionales en «Reglas especiales» (04/11/2026).
-// v18 → el panel del atacante del v6 se queda solo con lo de la tirada: fuera
-//       el perfil del arma, y modF/modFP/modD en su lugar (04/11/2026).
-// v19 → «Según el momento» plegado y el panel conserva el scroll al repintar
-//       (04/11/2026).
-// v20 → el panel del defensor, igual que el del atacante: fuera el perfil, el
-//       «no hay dolor» pasa a la unidad y hay modR/modSalv (04/11/2026).
-// v21 → «Deshacer» para el aplicar bajas del v6, que era la única acción que
-//       escribía en el ejército sin vuelta atrás (04/11/2026).
-// v22 → «Levantar N miniaturas» en la pantalla del ejército, para empezar
-//       otra partida (04/11/2026).
-// v23 → el v6 deja de leer `w40k_sync` al arrancar (un mensaje huérfano del
-//       rastreador le cambiaba el atacante) y se borra código muerto.
-// v24 → «⧉ Duplicar» en la ficha de la unidad del v6 (07/11/2026).
-// v25 → pantalla de copia de seguridad del v6: descargar, copiar y restaurar
-//       los ejércitos, que hasta ahora vivían sin ninguna copia (07/11/2026).
-// v26 → ESTA COPIA ES DEL LANZADOR SUELTO (13/11/2026). Vive junto al v6 en
-//       una sola carpeta, para publicarla tal cual en GitHub. Se le quitó de
-//       la lista todo lo que aquí no existe: el índice, las fichas, la
-//       chuleta y datos_unidades.js. También se quitó el campo `lider` del
-//       lanzador, que nadie leía.
-const CACHE = 'w40k-aeldari-v26';
+// El prefijo cambió el 28/11/2026. Antes era `w40k-aeldari-vN`, el mismo que
+// usaba el service worker de Herramientas/, y como los dos borran en `activate`
+// toda caché que no sea la suya, publicados en el mismo dominio se borraban la
+// caché el uno al otro. Con prefijo propio eso ya no puede pasar.
+//
+// v1 → primera con prefijo propio. Sustituye a w40k-aeldari-v26 y añade a la
+//      lista las dos herramientas de Cruzada (28/11/2026).
+const CACHE = 'w40k-whdados-v1';
 
-// En esta carpeta solo hay dos archivos, y el service worker es uno de ellos.
-// Si se dejara la lista de Herramientas/, las cinco rutas darían 404: con
-// `allSettled` el SW se instalaría igual y NO guardaría nada, así que la
-// herramienta parecería instalada y no funcionaría sin conexión.
+// Las cachés que este worker dejó en los dispositivos con el nombre viejo y
+// que hay que purgar. Se tocan solo hasta la v26, que es la última que publicó
+// este repo. `w40k-herramientas-*` NO es de aquí y no se toca.
+const LEGADO = /^w40k-aeldari-v([0-9]+)$/;
+const LEGADO_HASTA = 26;
+
+// Solo lo que existe de verdad en el repo.
 const ARCHIVOS = [
-  './lanzador_dados_v6.html',
-  // Sirve por si algún día el archivo se renombra a index.html y se abre la
-  // carpeta a secas. Si no existe, el 404 se descarta sin romper la instalación.
   './',
+  './lanzador_dados_v6.html',
+  './Cruzada/fichas_cruzada.html',
+  './Cruzada/destino_aeldari.html',
+  // Los perfiles que autocompletan las fichas. Hoy todavía no está subido:
+  // `fichas_cruzada.html` lo pide con onerror y funciona sin él, y aquí el 404
+  // se descarta sin romper la instalación. En cuanto se suba, se guarda solo.
+  './Herramientas/datos_unidades.js',
 ];
 
-// Se guarda archivo a archivo en vez de con addAll: así, si uno todavía no
-// está subido, el service worker se instala igual en lugar de fallar entero.
+// Archivo a archivo en vez de addAll: así, si uno todavía no está subido, el
+// worker se instala igual en lugar de fallar entero y dejarlo todo sin guardar.
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE).then(c => Promise.allSettled(ARCHIVOS.map(f => c.add(f))))
@@ -77,11 +60,19 @@ self.addEventListener('install', e => {
   self.skipWaiting();
 });
 
+// OJO: esta limpieza es destructiva y silenciosa. Solo borra lo que es de este
+// worker. Si algún día se añade otro service worker al sitio, que lleve su
+// propio prefijo y que filtre como aquí.
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
+    caches.keys().then(keys => Promise.all(
+      keys.filter(k => {
+        if (k === CACHE) return false;                    // la actual, se queda
+        if (k.startsWith('w40k-whdados-')) return true;   // una mía, vieja
+        const m = k.match(LEGADO);                        // una mía de antes
+        return !!m && Number(m[1]) <= LEGADO_HASTA;
+      }).map(k => caches.delete(k))
+    ))
   );
   self.clients.claim();
 });
@@ -96,7 +87,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     try {
       const res = await fetch(req);
-      // Solo se guarda lo que de verdad existe: así un 404 no acaba
+      // Solo se guarda lo que de verdad existe: así un 404 no queda
       // enmascarado por una copia en caché.
       if (res && res.ok) {
         const c = await caches.open(CACHE);
@@ -107,8 +98,8 @@ self.addEventListener('fetch', e => {
       // Sin conexión: lo último que se guardó.
       const guardado = await caches.match(req);
       if (guardado) return guardado;
-      // Si se pedía una página y no está, se abre el lanzador, que es la
-      // única que hay aquí (en Herramientas/ este respaldo es el índice).
+      // Si se pedía una página y no está guardada, se abre el lanzador, que es
+      // la herramienta principal del sitio.
       if (req.mode === 'navigate') {
         const inicio = await caches.match('./lanzador_dados_v6.html')
                     || await caches.match('./');
