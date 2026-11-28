@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fichas de Cruzada</title>
+<style>
+/* ═══ Paleta: la misma que el resto de herramientas del proyecto ═══ */
+:root {
+  --bg: #1a2236; --surface: #212d42; --surface2: #263248;
+  --accent: #2563eb; --accent2: #6baaf5;
+  --text: #e8edf5; --muted: #8494ae;
+  --success: #22c47a; --fail: #f56060; --warn: #e8a030;
+  --border: #2d3a52;
+  /* colores que antes estaban fijos en las reglas */
+  --aviso-bg: #3a2d12; --aviso-borde: #7a5a1d; --on-warn: #1a2236;
+  --honor-borde: #1d6b48; --cic-borde: #7a2d2d;
+  --opc-on: #1d3a6b; --prog: rgba(107,170,245,.38);
+  --r0: #f2f4f8; --r4: #ffd23f;
+  color-scheme: dark;
+}
+/* Tema claro: tarjetas blancas sobre fondo gris muy suave */
+:root[data-tema=claro] {
+  --bg: #f1f3f7; --surface: #ffffff; --surface2: #eceff4;
+  --accent: #2563eb; --accent2: #1d58c7;
+  --text: #1c2333; --muted: #5b6980;
+  --success: #12804a; --fail: #c42b2b; --warn: #a85f00;
+  --border: #d3d9e3;
+  --aviso-bg: #fff2d9; --aviso-borde: #e2b25c; --on-warn: #ffffff;
+  --honor-borde: #86c9a6; --cic-borde: #e3a0a0;
+  --opc-on: #dce8ff; --prog: rgba(37,99,235,.28);
+  --r0: #b4bcc9; --r4: #e0a500;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 16px; line-height: 1.45;
+  /* iOS: el fallback 100vh es obligatorio, dvh solo existe desde iOS 15.4 */
+  min-height: 100vh; min-height: 100dvh;
+  padding: 0 14px calc(30px + env(safe-area-inset-bottom));
+}
+header {
+  padding: calc(12px + env(safe-area-inset-top)) 0 12px;
+  border-bottom: 1px solid var(--border); margin-bottom: 14px;
+}
+h1 { margin: 0; font-size: 17px; font-weight: 650; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.barra-sup { margin-top: 10px; }
+
+/* Los inputs a 16px: si no, iOS hace zoom al enfocarlos */
+input, textarea {
+  font-family: inherit; font-size: 16px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 10px; min-height: 44px; width: 100%;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent2); outline-offset: -1px; }
+textarea { resize: vertical; min-height: 64px; line-height: 1.4; }
+label.l { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+
+button {
+  font-family: inherit; font-size: 15px; color: var(--text); cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 14px; min-height: 44px;
+}
+button.prim { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.peq { min-height: 36px; padding: 5px 11px; font-size: 13px; }
+button.peligro { color: var(--fail); }
+
+#fichas { display: block; }
+@media (min-width: 900px) {
+  #fichas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+}
+.ficha {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; margin-bottom: 12px;
+}
+@media (min-width: 900px) { .ficha { margin-bottom: 0; } }
+
+.ficha { border-left: 5px solid var(--border); }
+.ficha.r0 { border-left-color: var(--r0); }   /* Listo para la batalla: blanco */
+.ficha.r1 { border-left-color: #f07a28; }   /* Curtido: naranja */
+.ficha.r2 { border-left-color: #22c47a; }   /* Avezado: verde */
+.ficha.r3 { border-left-color: #4a90f5; }   /* Heroico: azul */
+.ficha.r4 { border-left-color: var(--r4); }   /* Legendario: dorado */
+.copia { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.copia.aviso { display: inline-block; margin-top: 6px; padding: 5px 10px; border-radius: 8px; background: var(--aviso-bg); border: 1px solid var(--aviso-borde); color: var(--warn); font-size: 13px; }
+.cab { display: grid; grid-template-columns: 1fr 78px 62px; gap: 8px; align-items: end; }
+.cab input.nombre { font-weight: 650; font-size: 17px; }
+.opciones { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.opc { min-height: 32px; padding: 3px 12px; font-size: 13px; border-radius: 18px; color: var(--muted); }
+.opc[aria-pressed=true] { background: var(--opc-on); border-color: var(--accent2); color: var(--text); }
+
+.tit { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+.tit b { color: var(--accent2); text-transform: none; letter-spacing: 0; }
+.tit.sin-margen { margin-top: 0; }
+
+.rangos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.rk { min-height: 46px; padding: 5px 2px; font-size: 11px; line-height: 1.25; color: var(--muted); border-radius: 8px; position: relative; }
+.rk small { display: block; font-size: 10px; opacity: .85; }
+.rk { background: linear-gradient(90deg, var(--prog) var(--f, 0%), transparent var(--f, 0%)); }
+.rk[aria-pressed=true] { color: var(--text); border-color: var(--accent2); font-weight: 650; box-shadow: 0 0 0 1px var(--accent2) inset; }
+.rk.bloq { border-style: dashed; opacity: .6; }
+.subir { display: flex; align-items: center; gap: 8px; margin-top: 10px; background: var(--aviso-bg); border: 1px solid var(--aviso-borde); border-radius: 8px; padding: 6px 6px 6px 12px; font-size: 13px; color: var(--warn); }
+.subir span { flex: 1 1 auto; }
+.subir button { min-height: 36px; padding: 4px 14px; font-weight: 600; background: var(--warn); border-color: var(--warn); color: var(--on-warn); }
+.progreso { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.progreso b { color: var(--accent2); font-weight: 600; }
+.ayuda { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dos > div { min-width: 0; }
+.paso { display: flex; gap: 4px; align-items: center; }
+.paso button { width: 44px; flex: 0 0 44px; font-size: 20px; padding: 0; }
+.paso input { text-align: center; font-weight: 650; width: 52px; flex: 0 0 52px; padding: 9px 2px; }
+
+.celdas { display: flex; flex-wrap: wrap; gap: 3px 6px; margin-top: 6px; }
+.grupo { display: flex; gap: 2px; }
+.cel { width: 10px; height: 10px; border: 1.5px solid var(--border); border-radius: 2px; }
+.cel.on { background: var(--accent2); border-color: var(--accent2); }
+.cel.tope { border-color: var(--warn); }
+
+.cf { display: flex; gap: 6px; margin-bottom: 5px; }
+.cf button { width: 44px; flex: 0 0 44px; padding: 0; color: var(--muted); }
+.cf.honor input { border-color: var(--honor-borde); color: var(--success); }
+.cf.cic input { border-color: var(--cic-borde); color: var(--fail); }
+.pc { font-size: 15px; }
+.epico { background: var(--surface2); border: 1px solid var(--aviso-borde); border-radius: 8px; padding: 10px 12px; font-size: 14px; color: var(--warn); margin-top: 14px; }
+.acc { margin-top: 12px; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.acc .sep { flex: 1 1 auto; }
+.sec-nota { display: flex; justify-content: space-between; align-items: center; }
+.vacio { text-align: center; color: var(--muted); padding: 40px 10px; }
+.nota-pie { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.6; }
+[hidden] { display: none !important; }
+.tabs { display: flex; gap: 6px; margin: 12px 0 0; }
+.tabs button { flex: 1; }
+.tabs button[aria-selected=true] { background: var(--surface); border-color: var(--accent2); font-weight: 600; }
+.acc-sup { margin-bottom: 12px; }
+.tarj { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.tarj .l { margin-bottom: 8px; }
+.dos-tarj { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: 12px; }
+.dos-tarj .tarj > div { min-width: 0; }
+.paso.grande input { font-size: 20px; font-weight: 650; width: 64px; flex: 0 0 64px; }
+.fila-lim { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fila-lim input { width: 92px; text-align: center; font-weight: 650; }
+.barra-sum { height: 8px; border-radius: 4px; background: var(--surface2); overflow: hidden; margin-top: 10px; }
+.barra-sum i { display: block; height: 100%; background: var(--accent2); }
+.barra-sum.rojo i { background: var(--fail); }
+.rojo-t { color: var(--fail); }
+@media (min-width: 900px) { #ej-dinamico, #ej-ajustes { max-width: 640px; } }
+</style>
+<script>
+/* Tema guardado: se aplica antes de pintar nada */
+try { if (localStorage.getItem('w40k_fichas_tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) { /* sin almacenamiento */ }
+</script>
+</head>
+<body>
+
+<header>
+  <h1><input id="f-nombre" type="text" placeholder="Nombre de tu fuerza" aria-label="Nombre de la fuerza"
+    style="font-size:17px;font-weight:650;border-color:transparent;background:transparent;padding-left:0;min-height:36px"></h1>
+  <div class="sub" id="f-sub">—</div>
+  <div class="copia" id="f-copia"></div>
+  <div class="tabs" role="tablist">
+    <button id="t-unidades" role="tab" aria-selected="true" data-p="unidades">Unidades</button>
+    <button id="t-ejercito" role="tab" aria-selected="false" data-p="ejercito">Ejército</button>
+  </div>
+</header>
+
+<!-- Pestaña UNIDADES -->
+<div id="v-unidades">
+  <div class="fila acc-sup"><button class="prim" id="b-nueva">+ Añadir unidad</button></div>
+  <main id="fichas"></main>
+</div>
+
+<!-- Pestaña EJÉRCITO -->
+<div id="v-ejercito" hidden>
+  <div id="ej-dinamico"></div>
+  <div class="tarj" id="ej-ajustes">
+    <label class="l">Copia y ajustes</label>
+    <div class="fila">
+      <button id="b-exportar">Exportar</button>
+      <button id="b-importar">Importar</button>
+      <button id="b-aeldari" style="display:none">Cargar Aeldari</button>
+      <button id="b-tema" aria-label="Cambiar entre tema claro y oscuro"></button>
+      <input type="file" id="b-archivo" accept=".json,application/json" style="display:none">
+    </div>
+  </div>
+</div>
+
+<p class="nota-pie">
+  Todo lo que escribes se guarda solo, en este navegador. Si borras los datos del navegador se pierde:
+  usa <b>Exportar</b> después de cada partida para tener copia.
+  Reglas según el Reglas de Cruzada en inglés (10ª edición): la de 11ª no se ha publicado.
+</p>
+
+<!-- Opcional: solo existe si el archivo está junto a la carpeta Herramientas del proyecto -->
+<script src="../Herramientas/datos_unidades.js" onerror="void 0"></script>
+<script>
+'use strict';
+
+/* ═══ Reglas de Cruzada (Reglas Cruzada inglés.pdf, 10ª edición) ═══ */
+const REGLAS = {
+  rangos: [                         // p9: el rango sale de los PX
+    { nombre: 'Listo para la batalla', min: 0,  max: 5 },
+    { nombre: 'Curtido',               min: 6,  max: 15 },
+    { nombre: 'Avezado',               min: 16, max: 30 },
+    { nombre: 'Heroico',               min: 31, max: 50 },
+    { nombre: 'Legendario',            min: 51, max: 1e9 }
+  ],
+  pxTopeNoPersonaje: 30,            // p10
+  honoresMax: 3,                    // p10
+  honoresMaxPersonaje: 6,           // p10
+  cicatricesMax: 3,                 // p13
+  bajasPorPx: 3,                    // p5
+  prInicial: 5,                     // p2: empiezas con 5 PR
+  prMax: 10,                        // p8: nunca más de 10 (lo que sobra se pierde)
+  suministroInicial: 1000,          // p2
+  suministroAumento: 200            // Requisición «Aumentar Suministro»
+};
+
+const CLAVE = 'w40k_fichas_v1';     // propia: no se mezcla con cruzada.html
+let E = { fuerza: fuerzaNormal({}), unidades: [] };
+
+/* ═══ Utilidades ═══ */
+// Escapa todo lo que viene de lo que el usuario escribe antes de meterlo en HTML
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function entero(v, min, max) {
+  let n = parseInt(v, 10);
+  if (isNaN(n)) n = 0;
+  if (n < min) n = min;
+  if (max !== undefined && n > max) n = max;
+  return n;
+}
+// Una fecha de copia solo vale si se puede leer; si no, es como no haber exportado nunca
+function fechaValida(v) {
+  if (typeof v !== 'string') return '';
+  return isNaN(new Date(v).getTime()) ? '' : v;
+}
+// Datos de la fuerza. Si faltan (copias antiguas) se ponen los valores de inicio de las reglas.
+function fuerzaNormal(f) {
+  f = f || {};
+  return {
+    nombre: String(f.nombre || ''),
+    ultimaCopia: fechaValida(f.ultimaCopia),
+    pr: f.pr === undefined ? REGLAS.prInicial : entero(f.pr, 0, REGLAS.prMax),
+    partidas: entero(f.partidas, 0),
+    victorias: entero(f.victorias, 0),
+    limite: f.limite === undefined ? REGLAS.suministroInicial : entero(f.limite, 0),
+    notas: String(f.notas || '')
+  };
+}
+function pintarCopia() {
+  const el = document.getElementById('f-copia');
+  if (!E.unidades.length) { el.className = 'copia'; el.textContent = ''; return; }
+  const f = fechaValida(E.fuerza.ultimaCopia);
+  if (!f) {
+    el.className = 'copia aviso';
+    el.textContent = 'Sin copia de seguridad todavía. Pulsa Exportar para guardar una.';
+    return;
+  }
+  const dias = Math.max(0, Math.floor((Date.now() - new Date(f).getTime()) / 86400000));
+  el.className = 'copia' + (dias > 7 ? ' aviso' : '');
+  el.textContent = 'Última copia: ' + (dias === 0 ? 'hoy' : dias === 1 ? 'ayer' : 'hace ' + dias + ' días') +
+    (dias > 7 ? '. Conviene exportar otra.' : '');
+}
+function uni(id) { return E.unidades.filter(function (u) { return u.id === id; })[0] || null; }
+
+function unidadNueva(d) {
+  return Object.assign({
+    id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    nombre: '', puntos: 0, miniaturas: 1,
+    personaje: false, epico: false, titanic: false,
+    rango: 0, px: 0, bajas: 0,
+    honores: [], cicatrices: [], notas: '', verNotas: false,
+    equipo: '', verEquipo: false
+  }, d || {});
+}
+// Limpia una unidad venida de fuera (importar): fuerza los tipos para que no rompa nada
+function normalizar(u) {
+  u = u || {};
+  const lista = function (a) {
+    return Array.isArray(a) ? a.map(function (x) { return String(x == null ? '' : x); })
+      .filter(function (x) { return x.trim() !== ''; }) : [];
+  };
+  return unidadNueva({
+    id: typeof u.id === 'string' && u.id ? u.id : undefined,
+    nombre: String(u.nombre || ''),
+    puntos: entero(u.puntos, 0), miniaturas: entero(u.miniaturas, 1),
+    personaje: !!u.personaje, epico: !!u.epico, titanic: !!u.titanic,
+    rango: entero(u.rango, 0, 4), px: entero(u.px, 0), bajas: entero(u.bajas, 0),
+    honores: lista(u.honores), cicatrices: lista(u.cicatrices),
+    notas: String(u.notas || ''),
+    verNotas: String(u.notas || '').trim() !== '',
+    equipo: String(u.equipo || ''),
+    verEquipo: String(u.equipo || '').trim() !== ''
+  });
+}
+
+/* ═══ Reglas derivadas de la unidad ═══ */
+function tope(u) { return u.personaje ? Infinity : REGLAS.pxTopeNoPersonaje; }
+function maxHonores(u) { return u.personaje ? REGLAS.honoresMaxPersonaje : REGLAS.honoresMax; }
+function rangoSugerido(px) {
+  for (let i = 0; i < REGLAS.rangos.length; i++) {
+    if (px >= REGLAS.rangos[i].min && px <= REGLAS.rangos[i].max) return i;
+  }
+  return 0;
+}
+function llenos(a) { return a.filter(function (x) { return x.trim() !== ''; }).length; }
+// +1 por Honor (+2 si Titánica), −1 por Cicatriz. Puede ser negativo (p13).
+function puntosCruzada(u) {
+  return llenos(u.honores) * (u.titanic ? 2 : 1) - llenos(u.cicatrices);
+}
+
+/* ═══ Guardado ═══ */
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (err) { /* modo privado o lleno */ }
+}
+function cargar() {
+  try {
+    const txt = localStorage.getItem(CLAVE);
+    if (!txt) return;
+    const d = JSON.parse(txt);
+    E = { fuerza: fuerzaNormal(d.fuerza), unidades: (d.unidades || []).map(normalizar) };
+  } catch (err) { /* estado nuevo */ }
+}
+
+/* ═══ Pintar ═══ */
+function celdas(total, llenas, tam, claseUltima) {
+  let h = '<div class="celdas">';
+  for (let i = 0; i < total; i += tam) {
+    h += '<div class="grupo">';
+    for (let j = i; j < Math.min(i + tam, total); j++) {
+      h += '<span class="cel' + (j < llenas ? ' on' : '') + (claseUltima && j === total - 1 ? ' ' + claseUltima : '') + '"></span>';
+    }
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+
+function paso(campo, valor, max) {
+  return '<div class="paso">' +
+    '<button data-a="menos" data-c="' + campo + '" aria-label="Quitar 1">−</button>' +
+    '<input type="number" inputmode="numeric" min="0"' + (max !== undefined ? ' max="' + max + '"' : '') +
+      ' data-f="' + campo + '" value="' + valor + '">' +
+    '<button data-a="mas" data-c="' + campo + '" aria-label="Sumar 1">+</button>' +
+  '</div>';
+}
+
+// Un hueco de honor o cicatriz: campo de texto + ✕ para quitarlo
+function campoFila(campo, i, valor, clase, ph) {
+  return '<div class="cf ' + clase + '">' +
+    '<input type="text" data-f="' + campo + '" data-i="' + i + '" placeholder="' + ph + '" value="' + esc(valor) + '">' +
+    '<button data-a="del" data-c="' + campo + '" data-i="' + i + '" aria-label="Quitar">✕</button></div>';
+}
+
+function fichaHTML(u) {
+  let h = '<section class="ficha' + (u.epico ? '' : ' r' + entero(u.rango, 0, 4)) + '" data-id="' + esc(u.id) + '">';
+
+  // Cabecera: todo editable
+  h += '<div class="cab">' +
+    '<div><label class="l">Unidad</label><input class="nombre" type="text" data-f="nombre" value="' + esc(u.nombre) + '" placeholder="Nombre"></div>' +
+    '<div><label class="l">Puntos</label><input type="number" inputmode="numeric" min="0" data-f="puntos" value="' + (u.puntos || '') + '" placeholder="0"></div>' +
+    '<div><label class="l">Minis</label><input type="number" inputmode="numeric" min="1" data-f="miniaturas" value="' + u.miniaturas + '"></div>' +
+  '</div>';
+
+  h += '<div class="opciones">' +
+    '<button class="opc" data-a="tog" data-c="personaje" aria-pressed="' + u.personaje + '">Personaje</button>' +
+    '<button class="opc" data-a="tog" data-c="epico" aria-pressed="' + u.epico + '" title="Héroe Épico, Fortificación o Enjambre: no gana experiencia">Épico</button>' +
+    '<button class="opc" data-a="tog" data-c="titanic" aria-pressed="' + u.titanic + '">Titánica</button>' +
+  '</div>';
+
+  const nH = u.honores.length, nC = u.cicatrices.length;
+
+  if (u.epico) {
+    h += '<div class="epico"><b>No gana experiencia.</b> Héroe Épico, Fortificación o Enjambre: ' +
+      'sin PX ni Honores, y pasa siempre Fuera de Combate.</div>';
+  } else {
+    // Rango: lo eliges tú. Cada tramo se rellena según los PX; el aviso te ofrece subir cuando toca.
+    const sug = rangoSugerido(u.px);
+    const t = tope(u);
+    if (sug > u.rango) {
+      h += '<div class="subir"><span>Con <b>' + u.px + ' PX</b> le corresponde <b>' + REGLAS.rangos[sug].nombre + '</b></span>' +
+        '<button data-a="subir">Subir</button></div>';
+    }
+    h += '<div class="tit">Rango</div><div class="rangos">';
+    REGLAS.rangos.forEach(function (rg, i) {
+      // Fracción del tramo ya recorrida. El tramo 1 arranca en 0; los demás, un PX antes de su mínimo.
+      let f;
+      if (rg.max >= 1e9) f = u.px >= rg.min ? 1 : 0;
+      else { const base = rg.min === 0 ? 0 : rg.min - 1; f = Math.max(0, Math.min(1, (u.px - base) / (rg.max - base))); }
+      h += '<button class="rk' + (t !== Infinity && i > 2 ? ' bloq' : '') + '" style="--f:' + Math.round(f * 100) + '%" data-a="rango" data-i="' + i + '" aria-pressed="' + (u.rango === i) + '">' +
+        rg.nombre + '<small>' + (rg.max >= 1e9 ? rg.min + '+' : rg.min + '–' + rg.max) + '</small></button>';
+    });
+    h += '</div>';
+    // Cuánto falta para el siguiente tramo (si es alcanzable)
+    const sig = REGLAS.rangos[sug + 1];
+    let falta;
+    if (t !== Infinity && u.px >= t) falta = 'tope de ' + t + ' PX alcanzado';
+    else if (!sig || (t !== Infinity && sig.min > t)) falta = 'no puede subir más';
+    else falta = 'faltan <b>' + (sig.min - u.px) + '</b> para ' + sig.nombre;
+    h += '<div class="progreso"><b>' + u.px + ' PX</b> · ' + falta + '</div>';
+    if (u.rango > sug) h += '<div class="progreso">Tiene un rango por encima del que le dan sus PX (' + REGLAS.rangos[sug].nombre + ').</div>';
+
+    // Experiencia y unidades destruidas, lado a lado
+    const faltan = REGLAS.bajasPorPx - (u.bajas % REGLAS.bajasPorPx);
+    h += '<div class="dos"><div>' +
+      '<div class="tit">Experiencia' + (t === Infinity ? '' : ' · tope ' + t) + '</div>' +
+      paso('px', u.px, t === Infinity ? undefined : t) +
+    '</div><div>' +
+      '<div class="tit" title="Cada ' + REGLAS.bajasPorPx + ' unidades enemigas destruidas dan 1 PX">Destruidas · faltan <b>' + faltan + '</b></div>' +
+      paso('bajas', u.bajas) +
+      celdas(Math.max(3, Math.floor(u.bajas / REGLAS.bajasPorPx) + 1) * REGLAS.bajasPorPx, u.bajas, REGLAS.bajasPorPx) +
+    '</div></div>';
+
+    // Honores y cicatrices: solo existen si se han añadido
+    if (nH) {
+      h += '<div class="tit">Honores de batalla · <b>' + llenos(u.honores) + ' / ' + maxHonores(u) + '</b></div>';
+      u.honores.forEach(function (x, i) { h += campoFila('honores', i, x, 'honor', 'Honor'); });
+    }
+    if (nC) {
+      h += '<div class="tit">Cicatrices · <b>' + llenos(u.cicatrices) + ' / ' + REGLAS.cicatricesMax + '</b></div>';
+      u.cicatrices.forEach(function (x, i) { h += campoFila('cicatrices', i, x, 'cic', 'Cicatriz'); });
+    }
+    if (nH || nC) {
+      const pc = puntosCruzada(u);
+      h += '<div class="tit">Puntos de Cruzada · <b class="pc">' + (pc > 0 ? '+' : '') + pc + '</b></div>';
+    }
+  }
+
+  if (u.verEquipo) {
+    h += '<div class="tit">Equipo</div>' +
+      '<div class="cf"><textarea data-f="equipo" placeholder="Armas y equipo de la unidad">' + esc(u.equipo) + '</textarea>' +
+      '<button data-a="del" data-c="equipo" aria-label="Quitar equipo">✕</button></div>';
+  }
+
+  if (u.verNotas) {
+    h += '<div class="tit">Notas</div>' +
+      '<div class="cf"><textarea data-f="notas" placeholder="Vendettas, gestas, lo que quieras">' + esc(u.notas) + '</textarea>' +
+      '<button data-a="del" data-c="notas" aria-label="Quitar notas">✕</button></div>';
+  }
+
+  // Acciones: solo ofrece añadir lo que aún cabe
+  h += '<div class="acc">';
+  if (!u.epico && nH < maxHonores(u)) h += '<button class="peq" data-a="add" data-c="honores">+ Honor</button>';
+  if (!u.epico && nC < REGLAS.cicatricesMax) h += '<button class="peq" data-a="add" data-c="cicatrices">+ Cicatriz</button>';
+  if (!u.verEquipo) h += '<button class="peq" data-a="add" data-c="equipo">+ Equipo</button>';
+  if (!u.verNotas) h += '<button class="peq" data-a="add" data-c="notas">+ Notas</button>';
+  h += '<span class="sep"></span><button class="peq peligro" data-a="quitar">Quitar</button></div>';
+  return h + '</section>';
+}
+
+function pintarTodo() {
+  const cont = document.getElementById('fichas');
+  cont.innerHTML = E.unidades.length
+    ? E.unidades.map(fichaHTML).join('')
+    : '<p class="vacio">Todavía no hay unidades. Pulsa «Añadir unidad»' +
+      (typeof DATOS_UNIDADES !== 'undefined' ? ' o «Cargar Aeldari».' : '.') + '</p>';
+  pintarCabecera();
+  pintarEjercito();
+}
+// Repinta solo una ficha (así no se pierde el scroll ni el foco del resto)
+function repintarFicha(id) {
+  const u = uni(id);
+  const viejo = document.querySelector('.ficha[data-id="' + id + '"]');
+  if (!u || !viejo) return pintarTodo();
+  const tmp = document.createElement('div');
+  tmp.innerHTML = fichaHTML(u);
+  viejo.replaceWith(tmp.firstElementChild);
+}
+function pintarCabecera() {
+  const total = E.unidades.reduce(function (s, u) { return s + (u.puntos || 0); }, 0);
+  document.getElementById('f-sub').textContent =
+    E.unidades.length + (E.unidades.length === 1 ? ' unidad' : ' unidades') + ' · ' + total + ' pts';
+  pintarCopia();
+}
+
+/* ═══ Edición ═══ */
+// Cambia un campo numérico, respetando el tope de PX de las unidades que no son Personaje
+function ponerNumero(u, campo, valor) {
+  if (campo === 'px') u.px = entero(valor, 0, tope(u) === Infinity ? undefined : tope(u));
+  else if (campo === 'bajas') u.bajas = entero(valor, 0);
+  else if (campo === 'puntos') u.puntos = entero(valor, 0);
+  else if (campo === 'miniaturas') u.miniaturas = entero(valor, 1);
+}
+
+const cont = document.getElementById('fichas');
+
+// Los botones: se pintan de nuevo solo esa ficha
+cont.addEventListener('click', function (ev) {
+  const b = ev.target.closest('[data-a]');
+  if (!b) return;
+  const card = b.closest('.ficha');
+  const u = card ? uni(card.dataset.id) : null;
+  if (!u) return;
+  const a = b.dataset.a, c = b.dataset.c;
+  let foco = null;   // campo al que llevar el cursor tras repintar
+
+  if (a === 'mas' || a === 'menos') ponerNumero(u, c, u[c] + (a === 'mas' ? 1 : -1));
+  else if (a === 'rango') u.rango = entero(b.dataset.i, 0, 4);
+  else if (a === 'subir') u.rango = rangoSugerido(u.px);
+  else if (a === 'tog') {
+    u[c] = !u[c];
+    // Si deja de ser Personaje, el tope de 30 PX vuelve a aplicarse
+    if (c === 'personaje' && !u.personaje) u.px = Math.min(u.px, REGLAS.pxTopeNoPersonaje);
+  } else if (a === 'add') {
+    if (c === 'notas') { u.verNotas = true; foco = '[data-f=notas]'; }
+    else if (c === 'equipo') { u.verEquipo = true; foco = '[data-f=equipo]'; }
+    else {
+      const max = c === 'honores' ? maxHonores(u) : REGLAS.cicatricesMax;
+      if (u[c].length < max) { u[c].push(''); foco = '[data-f=' + c + '][data-i="' + (u[c].length - 1) + '"]'; }
+    }
+  } else if (a === 'del') {
+    const i = entero(b.dataset.i, 0);
+    const texto = (c === 'notas' || c === 'equipo') ? u[c] : (u[c][i] || '');
+    if (texto.trim() !== '' && !confirm('¿Quitar «' + texto.slice(0, 40) + (texto.length > 40 ? '…' : '') + '»?')) return;
+    if (c === 'notas') { u.notas = ''; u.verNotas = false; }
+    else if (c === 'equipo') { u.equipo = ''; u.verEquipo = false; }
+    else u[c].splice(i, 1);
+  } else if (a === 'quitar') {
+    const tieneAlgo = u.px > 0 || u.bajas > 0 || llenos(u.honores) || llenos(u.cicatrices);
+    if (!confirm('¿Quitar «' + (u.nombre || 'esta unidad') + '»?' +
+      (tieneAlgo ? '\n\nLleva ' + u.px + ' PX, ' + llenos(u.honores) + ' Honores y ' +
+        llenos(u.cicatrices) + ' Cicatrices. Se borra todo y no se puede deshacer.' : ''))) return;
+    E.unidades = E.unidades.filter(function (x) { return x.id !== u.id; });
+    guardar(); pintarTodo(); return;
+  }
+  guardar(); repintarFicha(u.id); pintarCabecera();
+  if (foco) {
+    const el = document.querySelector('.ficha[data-id="' + u.id + '"] ' + foco);
+    if (el) el.focus();
+  }
+});
+
+// Texto: se guarda al teclear, SIN repintar (si se repintara, se perdería el cursor)
+cont.addEventListener('input', function (ev) {
+  const t = ev.target;
+  const card = t.closest('.ficha');
+  if (!card || !t.dataset.f) return;
+  const u = uni(card.dataset.id);
+  if (!u || t.type === 'number') return;
+  const f = t.dataset.f;
+  if (f === 'honores' || f === 'cicatrices') {
+    const i = entero(t.dataset.i, 0);
+    while (u[f].length <= i) u[f].push('');
+    u[f][i] = t.value;
+    // Actualiza solo los contadores, sin tocar el campo que se está escribiendo
+    const pc = card.querySelector('.pc');
+    if (pc) { const v = puntosCruzada(u); pc.textContent = (v > 0 ? '+' : '') + v; }
+  } else u[f] = t.value;
+  guardar();
+});
+
+// Números: al terminar de escribir (change) se valida y se repinta la ficha
+cont.addEventListener('change', function (ev) {
+  const t = ev.target;
+  const card = t.closest('.ficha');
+  if (!card || t.type !== 'number') return;
+  const u = uni(card.dataset.id);
+  if (!u) return;
+  ponerNumero(u, t.dataset.f, t.value);
+  guardar(); repintarFicha(u.id); pintarCabecera();
+});
+
+/* ═══ Cabecera: fuerza, añadir, cargar, exportar, importar ═══ */
+document.getElementById('f-nombre').addEventListener('input', function (ev) {
+  E.fuerza.nombre = ev.target.value; guardar();
+});
+
+document.getElementById('b-nueva').addEventListener('click', function () {
+  const u = unidadNueva();
+  E.unidades.push(u);
+  guardar(); pintarTodo();
+  const el = document.querySelector('.ficha[data-id="' + u.id + '"]');
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.querySelector('input.nombre').focus(); }
+});
+
+// Texto del equipo: «10× Catapulta shuriken, 1× Cañón estelar». Solo nombres y cantidades, sin perfiles
+// (los perfiles viven en datos_unidades.js). Las armas con cantidad 0 van sin número.
+function equipoAeldari(d) {
+  if (!DATOS_UNIDADES.gruposDespliegue) return '';
+  return DATOS_UNIDADES.gruposDespliegue(d.id).map(function (g) {
+    return (g.cantidad > 0 ? g.cantidad + '× ' : '') + g.nombre;
+  }).join(', ');
+}
+
+// Solo aparece si datos_unidades.js está al lado. Las unidades que ya tienes por nombre no se duplican.
+if (typeof DATOS_UNIDADES !== 'undefined') {
+  const bt = document.getElementById('b-aeldari');
+  bt.style.display = '';
+  bt.addEventListener('click', function () {
+    const ya = {};
+    E.unidades.forEach(function (u) { ya[u.nombre.toLowerCase()] = true; });
+    const nuevas = DATOS_UNIDADES.mias().filter(function (d) { return !ya[String(d.nombre).toLowerCase()]; });
+    if (!nuevas.length) { alert('Ya tienes todas las unidades Aeldari.'); return; }
+    if (!confirm('Se añaden ' + nuevas.length + ' unidades Aeldari con sus puntos. ¿Seguir?')) return;
+    nuevas.forEach(function (d) {
+      const cl = d.claves || [];
+      E.unidades.push(unidadNueva({
+        nombre: d.nombre, puntos: d.puntos, miniaturas: d.miniaturas,
+        personaje: cl.indexOf('Personaje') >= 0,
+        epico: cl.indexOf('Héroe Épico') >= 0,
+        titanic: cl.indexOf('Titánica') >= 0,
+        equipo: equipoAeldari(d)
+      }));
+    });
+    guardar(); pintarTodo(); irA('unidades');
+  });
+}
+
+document.getElementById('b-exportar').addEventListener('click', function () {
+  E.fuerza.ultimaCopia = new Date().toISOString();
+  guardar(); pintarCopia();
+  const datos = { app: 'w40k-fichas-cruzada', version: 1, fecha: E.fuerza.ultimaCopia, fuerza: E.fuerza, unidades: E.unidades };
+  const blob = new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'fichas-cruzada-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+});
+
+document.getElementById('b-importar').addEventListener('click', function () {
+  document.getElementById('b-archivo').click();
+});
+document.getElementById('b-archivo').addEventListener('change', function (ev) {
+  const f = ev.target.files[0];
+  ev.target.value = '';
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = function () {
+    let d;
+    try { d = JSON.parse(r.result); } catch (err) { alert('Ese archivo no es un .json válido.'); return; }
+    if (!d || d.app !== 'w40k-fichas-cruzada' || !Array.isArray(d.unidades)) {
+      alert('Ese archivo no es una copia de estas fichas.'); return;
+    }
+    if (!confirm('Se REEMPLAZAN tus fichas actuales por las del archivo (' + d.unidades.length + ' unidades). ¿Seguir?')) return;
+    E = { fuerza: fuerzaNormal(d.fuerza), unidades: d.unidades.map(normalizar) };
+    guardar();
+    document.getElementById('f-nombre').value = E.fuerza.nombre;
+    pintarTodo();
+  };
+  r.readAsText(f);
+});
+
+/* ═══ Pestaña Ejército ═══ */
+function pasoFuerza(campo, valor) {
+  return '<div class="paso' + (campo === 'pr' ? ' grande' : '') + '">' +
+    '<button data-a="n" data-c="' + campo + '" data-d="-1" aria-label="Quitar 1">−</button>' +
+    '<input type="number" inputmode="numeric" min="0" data-f="' + campo + '" value="' + valor + '">' +
+    '<button data-a="n" data-c="' + campo + '" data-d="1" aria-label="Sumar 1">+</button></div>';
+}
+
+function pintarEjercito() {
+  const F = E.fuerza;
+  const usado = E.unidades.reduce(function (t, u) { return t + (u.puntos || 0); }, 0);
+  const sinPuntos = E.unidades.filter(function (u) { return !u.puntos; }).length;
+  const pasa = usado > F.limite;
+  const pct = F.limite > 0 ? Math.min(100, Math.round(usado / F.limite * 100)) : (usado > 0 ? 100 : 0);
+
+  let h = '';
+
+  // Puntos de requisición
+  h += '<div class="tarj"><label class="l">Puntos de requisición</label>' + pasoFuerza('pr', F.pr) +
+    '<div class="ayuda">Empiezas con ' + REGLAS.prInicial + ' · ganas 1 por batalla (ganes, pierdas o empates) · máximo ' + REGLAS.prMax +
+    (F.pr >= REGLAS.prMax ? '. <b>Estás en el máximo: los que ganes ahora se pierden.</b>' : '') + '</div></div>';
+
+  // Partidas y victorias, lado a lado
+  h += '<div class="dos-tarj">' +
+    '<div class="tarj"><label class="l">Partidas</label>' + pasoFuerza('partidas', F.partidas) + '</div>' +
+    '<div class="tarj"><label class="l">Victorias</label>' + pasoFuerza('victorias', F.victorias) + '</div></div>';
+  if (F.victorias > F.partidas) h += '<div class="ayuda rojo-t" style="margin:-4px 0 12px">Tienes más victorias que partidas: revisa los contadores.</div>';
+
+  // Suministro: el usado se suma solo; el límite lo editas tú
+  h += '<div class="tarj"><label class="l">Suministro</label>' +
+    '<div class="fila-lim"><span style="font-size:20px;font-weight:650' + (pasa ? ';color:var(--fail)' : '') + '">' + usado + '</span>' +
+    '<span style="color:var(--muted)">/ límite</span>' +
+    '<input type="number" inputmode="numeric" min="0" data-f="limite" value="' + F.limite + '" aria-label="Límite de suministro">' +
+    '<span style="display:flex;gap:6px"><button class="peq" data-a="n" data-c="limite" data-d="-' + REGLAS.suministroAumento + '">−' + REGLAS.suministroAumento + '</button>' +
+    '<button class="peq" data-a="n" data-c="limite" data-d="' + REGLAS.suministroAumento + '" title="Requisición «Aumentar Suministro»">+' + REGLAS.suministroAumento + '</button></span></div>' +
+    '<div class="barra-sum' + (pasa ? ' rojo' : '') + '"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="ayuda' + (pasa ? ' rojo-t' : '') + '">' +
+      (pasa ? '<b>Te pasas del límite por ' + (usado - F.limite) + ' pts.</b>' : 'Te quedan ' + (F.limite - usado) + ' pts.') +
+      ' Se suma solo con los puntos de tus fichas.' +
+      (sinPuntos ? ' <b>' + sinPuntos + (sinPuntos === 1 ? ' unidad no tiene puntos' : ' unidades no tienen puntos') + '</b>, así que la suma se queda corta.' : '') +
+    '</div></div>';
+
+  // Notas del ejército
+  h += '<div class="tarj"><label class="l">Notas del ejército</label>' +
+    '<textarea data-f="notas" placeholder="Rivalidades, objetivos de la campaña, lo que quieras">' + esc(F.notas) + '</textarea></div>';
+
+  document.getElementById('ej-dinamico').innerHTML = h;
+}
+
+let PESTANA = 'unidades';
+function irA(p) {
+  PESTANA = p;
+  document.getElementById('v-unidades').hidden = p !== 'unidades';
+  document.getElementById('v-ejercito').hidden = p !== 'ejercito';
+  ['unidades', 'ejercito'].forEach(function (x) {
+    document.getElementById('t-' + x).setAttribute('aria-selected', String(x === p));
+  });
+  if (p === 'ejercito') pintarEjercito();   // por si han cambiado los puntos de las fichas
+  window.scrollTo(0, 0);
+}
+document.querySelector('.tabs').addEventListener('click', function (ev) {
+  const b = ev.target.closest('[data-p]');
+  if (b) irA(b.dataset.p);
+});
+
+// Cambia un número de la fuerza respetando sus límites
+function ponerFuerza(campo, valor) {
+  if (campo === 'pr') E.fuerza.pr = entero(valor, 0, REGLAS.prMax);
+  else E.fuerza[campo] = entero(valor, 0);
+}
+const ej = document.getElementById('ej-dinamico');
+ej.addEventListener('click', function (ev) {
+  const b = ev.target.closest('[data-a="n"]');
+  if (!b) return;
+  ponerFuerza(b.dataset.c, E.fuerza[b.dataset.c] + parseInt(b.dataset.d, 10));
+  guardar(); pintarEjercito();
+});
+ej.addEventListener('change', function (ev) {
+  const t = ev.target;
+  if (t.type !== 'number' || !t.dataset.f) return;
+  ponerFuerza(t.dataset.f, t.value);
+  guardar(); pintarEjercito();
+});
+// Las notas se guardan al teclear, sin repintar, para no perder el cursor
+ej.addEventListener('input', function (ev) {
+  if (ev.target.dataset.f === 'notas') { E.fuerza.notas = ev.target.value; guardar(); }
+});
+
+/* ═══ Tema claro / oscuro ═══ */
+function pintarBotonTema() {
+  // El botón dice a qué tema vas a pasar, no en el que estás
+  const claro = document.documentElement.dataset.tema === 'claro';
+  document.getElementById('b-tema').textContent = claro ? '☾ Oscuro' : '☀ Claro';
+}
+document.getElementById('b-tema').addEventListener('click', function () {
+  const pasaAClaro = document.documentElement.dataset.tema !== 'claro';
+  if (pasaAClaro) document.documentElement.dataset.tema = 'claro';
+  else delete document.documentElement.dataset.tema;
+  try { localStorage.setItem('w40k_fichas_tema', pasaAClaro ? 'claro' : 'oscuro'); } catch (e) { /* sin almacenamiento */ }
+  pintarBotonTema();
+});
+
+/* ═══ Arranque ═══ */
+pintarBotonTema();
+cargar();
+document.getElementById('f-nombre').value = E.fuerza.nombre;
+pintarTodo();
+</script>
+</body>
+</html>

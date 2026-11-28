@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Destino Aeldari · Cruzada</title>
+<style>
+/* Cuatro temas. El oscuro es el de siempre; claro, aeldari y marfil se eligen en el selector de arriba */
+:root {
+  --bg: #1a2236; --surface: #212d42; --surface2: #263248;
+  --accent: #4a90f5; --accent2: #6baaf5; --text: #e8edf5; --muted: #8494ae;
+  --ok: #22c47a; --mal: #f56060; --warn: #e8a030; --border: #2d3a52;
+  --ov1: #3f9d72; --ov2: #348a62; --ov3: #2b7752; --ovt: #eafff4;
+  --go: #8494ae; --obj: var(--warn); --sp: #e8a030;
+  --st1: #3f9d72; --st2: #5fb68b; --st3: #2b7752;
+  --sel: var(--warn); --selt: #1b1300;
+  --c0: #2fbf5b; --c1: #d9b92f; --c2: #cc3a34;
+  --rad: 12px; --rad2: 10px; --ft: inherit; --fv: normal; --ls: 0;
+  color-scheme: dark;
+}
+:root[data-tema=claro] {
+  --bg: #f1f3f7; --surface: #ffffff; --surface2: #eceff4;
+  --accent: #1d58c7; --accent2: #1d58c7; --text: #1c2333; --muted: #5b6980;
+  --ok: #12804a; --mal: #c42b2b; --warn: #a85f00; --border: #d3d9e3;
+  --ov1: #5fb68b; --ov2: #4fa57b; --ov3: #3f946b; --ovt: #0e2b1d;
+  --go: #5b6980; --sp: #a85f00;
+  --st1: #5fb68b; --st2: #86cfae; --st3: #3f946b;
+  --selt: #ffffff;
+  --c0: #1f9e4a; --c1: #c9a020; --c2: #c42b2b;
+  color-scheme: light;
+}
+:root[data-tema=aeldari] {
+  --bg: #1a0e12; --surface: #261419; --surface2: #321c22;
+  --accent: #c8302f; --accent2: #e8a070; --text: #ece3cc; --muted: #a8958a;
+  --ok: #3fcf8a; --mal: #f56060; --warn: #e0b050; --border: #4a2a2c;
+  --go: #c9a24a; --obj: #c9a24a; --sp: #52d3e6;
+  --st1: #b8322f; --st2: #d4504a; --st3: #8a2220;
+  --sel: #52d3e6; --selt: #0b1b1e;
+  --c0: #52d3e6; --c1: #ece3cc; --c2: #c8302f;
+  --rad: 26px 6px 26px 6px; --rad2: 16px 4px 16px 4px;
+  --ft: Georgia, 'Palatino Linotype', serif; --fv: small-caps; --ls: .08em;
+  color-scheme: dark;
+}
+:root[data-tema=marfil] {
+  --bg: #f3ecda; --surface: #fbf6e8; --surface2: #efe5cb;
+  --accent: #a82624; --accent2: #a82624; --text: #2b1517; --muted: #6e5a52;
+  --ok: #12804a; --mal: #a82624; --warn: #8a5a00; --border: #d9c9a3;
+  --go: #a8801f; --obj: #a8801f; --sp: #16899c;
+  --st1: #c8443a; --st2: #e06a5e; --st3: #8c2926;
+  --sel: #16899c; --selt: #ffffff;
+  --c0: #16899c; --c1: #d9c9a3; --c2: #a82624;
+  --rad: 26px 6px 26px 6px; --rad2: 16px 4px 16px 4px;
+  --ft: Georgia, 'Palatino Linotype', serif; --fv: small-caps; --ls: .08em;
+  color-scheme: light;
+}
+/* Aeldari azul y Aeldari claro: la base es la del oscuro y la del claro, con oro y piedras azules */
+:root[data-tema=aeldari-azul] {
+  --go: #d4b25a; --obj: #d4b25a; --sp: #52d3e6;
+  --st1: #3a78d8; --st2: #6baaf5; --st3: #274f99;
+  --sel: #52d3e6; --selt: #0b1b1e;
+  --c0: #52d3e6; --c1: #e8edf5; --c2: #e0605c;
+}
+:root[data-tema=aeldari-claro] {
+  --bg: #f1f3f7; --surface: #ffffff; --surface2: #eceff4;
+  --accent: #1d58c7; --accent2: #1d58c7; --text: #1c2333; --muted: #5b6980;
+  --ok: #12804a; --mal: #c42b2b; --warn: #a85f00; --border: #d3d9e3;
+  --go: #a8801f; --obj: #a8801f; --sp: #0b8fa5;
+  --st1: #2f6fd0; --st2: #6fa3ea; --st3: #1d4a9c;
+  --sel: #0b8fa5; --selt: #ffffff;
+  --c0: #0b8fa5; --c1: #d3d9e3; --c2: #c42b2b;
+  color-scheme: light;
+}
+/* Forma y letra Aeldari, comunes a los cuatro temas Aeldari (los marca data-ae) */
+:root[data-ae] {
+  --rad: 26px 6px 26px 6px; --rad2: 16px 4px 16px 4px;
+  --ft: Georgia, 'Palatino Linotype', serif; --fv: small-caps; --ls: .08em;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.4;
+  min-height: 100vh; min-height: 100dvh;
+  padding: calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+}
+.hoja { max-width: 1040px; margin: 0 auto; }
+h1 { font-size: 21px; margin: 0; font-weight: 650; font-family: var(--ft); font-variant: var(--fv); letter-spacing: var(--ls); }
+:root[data-ae] h1 { font-size: 25px; font-weight: 400; }
+h2 { font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 650; }
+.sub { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+.cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.cab .bt { display: flex; gap: 8px; }
+
+button, select, input, textarea { font-family: inherit; color: var(--text); }
+button {
+  font-size: 15px; min-height: 44px; padding: 6px 14px; cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: var(--rad2);
+}
+button:disabled { opacity: .4; cursor: default; }
+button.prim { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.ok { border-color: var(--ok); color: var(--ok); font-weight: 600; }
+button.mal { border-color: var(--mal); color: var(--mal); font-weight: 600; }
+input[type=text], select, textarea {
+  width: 100%; font-size: 16px; /* 16 px: Safari no hace zoom al enfocar */
+  background: var(--surface2); border: 1px solid var(--border); border-radius: var(--rad2); padding: 9px 11px; min-height: 44px;
+}
+textarea { min-height: 80px; resize: vertical; }
+label.c { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+
+.tarj { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rad); padding: 12px 14px; margin-bottom: 12px; }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+
+.aviso { min-height: 24px; margin: 0 0 10px; padding: 5px 12px; border-radius: var(--rad2); background: var(--surface2); color: var(--accent2); font-size: 14px; }
+.aviso:empty { display: none; }
+.aviso.warn { color: var(--warn); }
+
+/* Hebras */
+.hebras { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.hebra { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rad); padding: 12px 14px; }
+.hebra.fin-ok { border-color: var(--ok); }
+.hebra.fin-mal { border-color: var(--mal); }
+.cadena { display: flex; flex-direction: column; align-items: center; margin: 12px 0 8px; }
+.ov {
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+  border: 2px solid transparent; border-radius: 50%; color: var(--ovt); font-weight: 600; font-size: 14px;
+  cursor: pointer; min-height: 44px; width: 150px; height: 76px; padding: 0; line-height: 1.1;
+}
+.ov:nth-child(1) { background: var(--ov1); }
+.ov:nth-child(2) { background: var(--ov2); width: 128px; height: 66px; margin-top: -2px; }
+.ov:nth-child(3) { background: var(--ov3); width: 108px; height: 58px; margin-top: -2px; font-size: 13px; }
+.ov.act { border-color: var(--warn); box-shadow: 0 0 0 3px rgba(232,160,48,.35); }
+.ov.pas { opacity: .55; }
+.ov .m {
+  position: absolute; right: -8px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--border); color: var(--text);
+  display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;
+}
+.ov .m.ok { border-color: var(--ok); color: var(--ok); }
+.ov .m.mal { border-color: var(--mal); color: var(--mal); }
+.ov .m.ac { border-color: var(--warn); color: var(--warn); }
+.obj { background: var(--surface2); border-left: 4px solid var(--obj); border-radius: 0 var(--rad2) var(--rad2) 0; padding: 8px 10px; font-size: 14px; }
+.obj b { display: block; margin-bottom: 2px; }
+.obj .q { color: var(--accent2); font-size: 13px; margin-top: 4px; }
+.obj.fin { border-left-color: var(--muted); }
+.acc { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.acc button { flex: 1 1 100px; }
+.etapas { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.etapas details summary { cursor: pointer; padding: 6px 0; min-height: 32px; }
+.etapas p { margin: 3px 0 7px; }
+.etapas p b { color: var(--text); }
+
+/* Dial de Amenaza */
+.amenaza { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: center; }
+.dial { width: 340px; max-width: 100%; flex: none; }
+.dial svg { display: block; width: 100%; height: auto; }
+.dial .nb { cursor: pointer; }
+.dial .nb circle { fill: var(--surface2); stroke: var(--border); stroke-width: 2; }
+.dial .nb text { fill: var(--text); font: 600 14px -apple-system, "Segoe UI", system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.dial .nb.sel circle { fill: var(--sel); stroke: var(--sel); }
+.dial .nb.sel text { fill: var(--selt); }
+.dial .cn { fill: var(--text); font: 700 54px -apple-system, "Segoe UI", system-ui, sans-serif; text-anchor: middle; }
+.dial .ct { fill: var(--muted); font: 600 11px -apple-system, "Segoe UI", system-ui, sans-serif; text-anchor: middle; letter-spacing: .06em; }
+.lado { flex: 1 1 250px; min-width: 240px; }
+.lado .fila { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.lado .fila button { flex: 1 1 64px; }
+.peligro { color: var(--mal); font-weight: 600; }
+
+.res { border-left: 4px solid var(--accent); background: var(--surface2); border-radius: 0 var(--rad2) var(--rad2) 0; padding: 9px 12px; }
+.res h3 { margin: 0 0 4px; font-size: 16px; }
+.res ul { margin: 4px 0 0; padding-left: 20px; }
+.res li { margin: 2px 0; }
+.pie { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
+.pie p { margin: 0 0 4px; }
+.vacio { text-align: center; padding: 18px 10px; }
+.vacio p { margin: 0 0 12px; color: var(--muted); }
+
+/* Adornos: solo en los temas Aeldari */
+.solo-ae { display: none; }
+:root[data-ae] .solo-ae { display: block; }
+.orn { display: none; align-items: center; gap: 8px; margin: 4px 0 14px; height: 10px; }
+:root[data-ae] .orn { display: flex; }
+.orn i { flex: 1; height: 1px; background: var(--go); }
+.orn b { width: 8px; height: 8px; background: var(--go); transform: rotate(45deg); }
+.titulo { display: flex; align-items: center; gap: 12px; }
+.fx-h { width: 62px; height: 64px; flex: none; }
+.vacio .fx-v { width: 190px; height: 194px; margin: 0 auto 6px; }
+.cab .bt { align-items: center; }
+.cab .bt select { width: auto; min-width: 150px; }
+.cab .bt label.c { margin: 0; }
+.fxa { fill: var(--go); } .fxb { fill: var(--accent); }
+.fxa, .fxb { stroke: var(--surface); stroke-width: .8; stroke-linejoin: round; }
+.fxc { fill: none; stroke: var(--surface); stroke-width: 1.6; stroke-linecap: round; }
+.fxe { fill: var(--surface); stroke: none; }
+
+/* Cadena de piedras sobre el hilo (temas Aeldari) */
+.cadsvg { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px auto 4px; }
+.cadsvg .et { cursor: pointer; }
+.cadsvg .et.off { cursor: default; opacity: .4; }
+.cadsvg .et.pas { opacity: .55; }
+.cadsvg .nm { font: 13px -apple-system, "Segoe UI", system-ui, sans-serif; fill: var(--text); }
+.cadsvg .th { fill: none; stroke: var(--go); stroke-width: 3; stroke-linecap: round; }
+.cadsvg .tw { fill: none; stroke: var(--surface); stroke-width: 1.2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.cadsvg .fr { fill: none; stroke: var(--go); stroke-width: 1.3; stroke-linecap: round; }
+.cadsvg .f1 { fill: var(--st1); } .cadsvg .f2 { fill: var(--st2); opacity: .45; } .cadsvg .f3 { fill: var(--st3); opacity: .55; }
+.cadsvg .lt { stroke: var(--st2); stroke-width: 1; fill: none; opacity: .7; }
+.cadsvg .hl { fill: #fff; opacity: .3; }
+.cadsvg .bz { fill: none; stroke: var(--go); stroke-width: 3; }
+.cadsvg .gf { fill: var(--go); }
+.cadsvg .ru { fill: none; stroke: var(--text); stroke-width: 2; opacity: .85; }
+.cadsvg .anillo { fill: none; stroke: var(--sp); stroke-width: 2.5; }
+.cadsvg .mkc { fill: var(--surface); stroke-width: 2; }
+.cadsvg .mkt { font: 700 13px -apple-system, "Segoe UI", system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.cadsvg .m-ok .mkc { stroke: var(--ok); } .cadsvg .m-ok .mkt { fill: var(--ok); }
+.cadsvg .m-mal .mkc { stroke: var(--mal); } .cadsvg .m-mal .mkt { fill: var(--mal); }
+.cadsvg .m-ac .mkc { stroke: var(--sp); } .cadsvg .m-ac .mkt { fill: var(--sp); }
+#f-imp { display: none; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="cab">
+    <div class="titulo">
+      <svg class="fx-h solo-ae" id="fx-h" viewBox="-20 0 240 245" aria-hidden="true"></svg>
+      <div>
+        <h1>Destino Aeldari</h1>
+        <div class="sub">Hebras del destino y nivel de amenaza de tu Cruzada · reglas de 10ª (Wahapedia)</div>
+      </div>
+    </div>
+    <div class="bt">
+      <label class="c" for="s-tema">Tema</label>
+      <select id="s-tema">
+        <option value="oscuro">Oscuro</option>
+        <option value="claro">Claro</option>
+        <option value="aeldari-azul">Aeldari azul</option>
+        <option value="aeldari-claro">Aeldari claro</option>
+        <option value="aeldari">Aeldari rojo</option>
+        <option value="marfil">Aeldari marfil</option>
+      </select>
+    </div>
+  </div>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <div class="tarj">
+    <div class="dos">
+      <div><label class="c" for="i-jug">Nombre del jugador</label><input id="i-jug" type="text" autocomplete="off"></div>
+      <div><label class="c" for="i-fuerza">Fuerza de Cruzada</label><input id="i-fuerza" type="text" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <div id="app"></div>
+
+  <div class="tarj">
+    <h2>Notas</h2>
+    <textarea id="i-notas" placeholder="Lo que quieras apuntar de la campaña"></textarea>
+  </div>
+
+  <div class="tarj">
+    <h2>Copia de seguridad</h2>
+    <div class="acc" style="margin-top:0">
+      <button id="b-exp" type="button">Exportar .json</button>
+      <button id="b-imp" type="button">Importar .json</button>
+    </div>
+    <div class="sub" id="t-copia" style="margin:8px 0 0"></div>
+    <input id="f-imp" type="file" accept=".json,application/json">
+  </div>
+
+  <div class="pie">
+    <p>Los datos viven en este navegador. Si Safari los borra se pierden: exporta de vez en cuando.</p>
+    <p>Reglas sacadas de Wahapedia (10ª edición, en inglés). Los nombres en español de los hilos y de sus etapas son traducción propia, salvo Estirarse, Menguar y Deshilacharse, que son los de la hoja del códex. Compruébalo contra tu libro.</p>
+  </div>
+</div>
+
+<script>
+/* ═══ Datos de reglas (Wahapedia 10ª). Se llama «etapa» a cada óvalo ═══ */
+const ETAPAS = ['Estirarse', 'Menguar', 'Deshilacharse'];
+const QUITA = [3, 2, 1];                 // Amenaza que quita completar cada etapa
+const AMENAZA_MAX = 13;                  // a 13 o más se fracasa
+
+const HILOS = [
+  { k: 'artefacto', n: 'Artefacto del destino', e: [
+    { n: 'Procedencia enterrada', t: 'Al inicio del paso de desplegar, elige un objetivo. Si el rival lo controla en su fase de mando, una unidad suya a su alcance gana 3 PX y el marcador se retira. ÉXITO: al final el marcador sigue en el campo y lo controlas.' },
+    { n: 'Portador desconocido', t: 'Al inicio de la ronda 1, el rival elige 3 unidades suyas y una al azar lleva el artefacto. ÉXITO: esa unidad está destruida al final.' },
+    { n: 'Abandonado', t: 'Al inicio del paso de desplegar, elige un objetivo al azar (si no hay, pon uno en el centro). En tu fase de mando, si lo controlas, 1D6: con 5+ lo encuentras. ÉXITO: lo encuentras.' } ] },
+  { k: 'nemesis', n: 'Némesis creciente', e: [
+    { n: 'Sembrar disensión', t: 'Al inicio de la ronda 1 el rival tiene una cuenta de Disensión en 0; suma 1 cada vez que una unidad suya falla un chequeo de Sobresalto. ÉXITO: al final la cuenta es al menos el doble de los Personajes de su hoja de ejército.' },
+    { n: 'Cortar la cabeza', t: 'Al inicio de la ronda 1, elige 3 modelos del rival (Personajes si es posible, uno de ellos su Caudillo). ÉXITO: los 3 están destruidos al final.' },
+    { n: 'Sellar el Webway', t: 'Elige 2 objetivos en tierra de nadie. En tu fase de disparo, por cada uno, un Psíquico Aeldari tuyo a 9" y no trabado le da 1 punto de sellado. ÉXITO: ambos tienen 2 o más puntos al final.' } ] },
+  { k: 'humildes', n: 'Humildes comienzos', e: [
+    { n: 'Destinado a la grandeza', t: 'Al inicio de la ronda 1, elige una unidad de Infantería Aeldari (Guardianes si puedes, sin unidades agregadas). Si el rival la destruye, esa unidad suya gana 3 PX. ÉXITO: la unidad sobrevive.' },
+    { n: 'Identidad borrosa', t: 'Al inicio de la ronda 1, elige 2 unidades de Infantería Aeldari (no Personajes; Guardianes si puedes). Cada una que el rival destruye le da 1 PX. ÉXITO: sobreviven las dos; si solo sobrevive una, 1D6 con 4+.' },
+    { n: 'Héroe caído', t: 'Al inicio de la ronda 1, elige un Psíquico Aeldari tuyo. En tu fase de mando, si está a 6" del centro, 1D6: con 4+ encuentra la piedra espiritual. ÉXITO: la encuentra.' } ] },
+  { k: 'enemigo', n: 'Enemigo de mi enemigo', e: [
+    { n: 'Aliado desconocido', t: 'Al inicio de la ronda 1, el rival elige 3 unidades suyas y una al azar es el aliado. ÉXITO: esa unidad sobrevive al final.' },
+    { n: 'Persuasiones sutiles', t: 'Al inicio de la ronda 1, elige 3 unidades enemigas (no Transportes). En tu fase de mando, un Psíquico Aeldari tuyo a 9" de una de ellas hace un chequeo de Liderazgo: si lo pasa, queda influida. ÉXITO: las 3 están influidas al final.' },
+    { n: 'Don de vida', t: 'Al inicio del paso de desplegar, elige una unidad tuya y un objetivo en tu zona. En tu fase de mando, si la unidad no está destruida y no está en alcance del objetivo, se retira el marcador. ÉXITO: el marcador sigue en el campo al final. (El texto original es confuso.)' } ] },
+  { k: 'corrupcion', n: 'Purgar la corrupción', e: [
+    { n: 'Susurros de aviso', t: 'Al inicio del paso de desplegar, elige una unidad Aeldari (Infantería si puedes) como mensajera y colócala a 6" del centro. Si el rival la destruye, esa unidad gana 3 PX. ÉXITO: al final está completamente en tu zona de despliegue.' },
+    { n: 'Seguir el rastro', t: 'Elige 2 objetivos en tierra de nadie. En tu fase de mando, por cada uno que controlas y no leído, 1D6: con 5+ se leen las señales. ÉXITO: se han leído en los dos.' },
+    { n: 'En peligro', t: 'ÉXITO: al final hay 3 o más unidades Aeldari tuyas (sin Sobresalto ni Transportes) completamente dentro de la zona del rival, y al menos una es un Personaje.' } ] },
+  { k: 'isha', n: 'El don de Isha', e: [
+    { n: 'Autor de la destrucción', t: 'Al inicio de la ronda 1, el rival elige una unidad suya (Monstruo o Vehículo si es posible, no Transporte dedicado). ÉXITO: está destruida al final de la tercera ronda.' },
+    { n: 'Espíritu del mundo', t: 'Al inicio del paso de desplegar, elige 6 objetivos como nodos del espíritu del mundo. ÉXITO: controlas al menos la mitad al final.' },
+    { n: 'Restos preciosos', t: 'ÉXITO: al final hay un Personaje Aeldari tuyo (sin Sobresalto) completamente dentro de cada zona: la tuya, tierra de nadie y la del rival.' } ] }
+];
+
+const RESULTADOS = [
+  { max: 4, n: 'Breve respiro', l: ['Ganas D3+2 PR.', 'Un Psíquico Asuryani gana PATH OF THE SEER; un Autarca gana PATH OF COMMAND.', 'Hasta 3 de Infantería Asuryani ganan PATH OF THE WARRIOR.', 'Hasta 6 unidades Asuryani ganan un rasgo de los Caminos del Aeldari.'] },
+  { max: 8, n: 'Alerta', l: ['Ganas D3 PR.', 'Un Psíquico gana Path of the Seer, o un Autarca gana Path of Command (uno de los dos).', 'Hasta 2 de Infantería Asuryani ganan Path of the Warrior.', 'Hasta 4 unidades ganan un rasgo de los Caminos.'] },
+  { max: 12, n: 'Asediados', l: ['Ganas 1 PR.', 'Un Autarca gana Path of Command.', 'Una Infantería Asuryani gana Path of the Warrior.', 'Hasta 2 unidades ganan un rasgo de los Caminos.'] },
+  { max: 99, n: 'Soportar lo inevitable', l: ['Una unidad gana 2 cicatrices de batalla y otras dos unidades ganan 1 cada una.'] }
+];
+
+/* ═══ Estado y guardado ═══ */
+const CLAVE = 'w40k_destino_v1', CLAVE_TEMA = 'w40k_fichas_tema';
+let E = nuevo();
+
+function hiloVacio() { return { k: '', etapa: 0, estado: '' }; }
+function nuevo() {
+  return { jugador: '', fuerza: '', guiando: false, amenaza: 0,
+    hilos: [hiloVacio(), hiloVacio(), hiloVacio()], notas: '', ultimaCopia: '' };
+}
+function entero(v, min, max) { v = parseInt(v, 10); if (isNaN(v)) v = min; return Math.min(max, Math.max(min, v)); }
+// Fuerza los tipos de lo que venga de fuera (localStorage o importación)
+function normalizar(d) {
+  d = d && typeof d === 'object' ? d : {};
+  const n = nuevo();
+  n.jugador = String(d.jugador || ''); n.fuerza = String(d.fuerza || ''); n.notas = String(d.notas || '');
+  n.guiando = !!d.guiando; n.amenaza = entero(d.amenaza, 0, AMENAZA_MAX);
+  n.ultimaCopia = typeof d.ultimaCopia === 'string' ? d.ultimaCopia : '';
+  const h = Array.isArray(d.hilos) ? d.hilos : [];
+  for (let i = 0; i < 3; i++) {
+    const x = h[i] || {};
+    const k = HILOS.some(function (q) { return q.k === x.k; }) ? x.k : '';
+    n.hilos[i] = { k: k, etapa: entero(x.etapa, 0, 2), estado: x.estado === 'exito' || x.estado === 'fracaso' ? x.estado : '' };
+  }
+  return n;
+}
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { /* sin almacenamiento */ } }
+function cargar() { try { const r = localStorage.getItem(CLAVE); if (r) E = normalizar(JSON.parse(r)); } catch (e) { E = nuevo(); } }
+const hiloDe = function (k) { return HILOS.filter(function (h) { return h.k === k; })[0] || null; };
+
+/* ═══ Jugadas. Todas pasan por jugada(): aplican el cambio, guardan y repintan ═══ */
+function jugada(fn, msg, tipo) {
+  fn();
+  reglaGlobal();
+  guardar(); pintar(); aviso(msg, tipo);
+}
+// Reglas que se aplican siempre: a 13 todo falla; si los 3 acaban en fracaso la Amenaza sube a 13
+function reglaGlobal() {
+  if (!E.guiando) return;
+  if (E.amenaza >= AMENAZA_MAX) {
+    E.amenaza = AMENAZA_MAX;
+    E.hilos.forEach(function (h) { if (h.k && !h.estado) { h.estado = 'fracaso'; } });
+  }
+  const todos = E.hilos.every(function (h) { return h.k && h.estado; });
+  if (todos && E.hilos.every(function (h) { return h.estado === 'fracaso'; })) E.amenaza = AMENAZA_MAX;
+}
+function aviso(msg, tipo) {
+  const a = document.getElementById('aviso');
+  a.textContent = msg || ''; a.className = 'aviso' + (tipo === 'warn' ? ' warn' : '');
+}
+function terminados() { return E.guiando && E.hilos.every(function (h) { return h.k && h.estado; }); }
+
+
+/* ═══ Dibujos Aeldari: fénix tribal (hojas curvas en abanico) y piedras ═══ */
+const esAe = function () { return document.documentElement.dataset.ae === '1'; };
+const f1 = function (x, y) { return x.toFixed(1) + ' ' + y.toFixed(1); };
+// Una hoja puntiaguda: base en (px,py), ángulo en grados desde «arriba» en sentido horario, longitud, ancho y curvatura
+function hoja(px, py, ang, len, w, curv) {
+  const t = ang * Math.PI / 180, dx = Math.sin(t), dy = -Math.cos(t), nx = Math.cos(t), ny = Math.sin(t);
+  const L = [px - nx * w / 2, py - ny * w / 2], R = [px + nx * w / 2, py + ny * w / 2];
+  const T = [px + dx * len + nx * curv, py + dy * len + ny * curv];
+  const m = [px + dx * len * .55 + nx * curv * .5, py + dy * len * .55 + ny * curv * .5];
+  return 'M' + f1(L[0], L[1]) + 'Q' + f1(m[0] - nx * w * .9, m[1] - ny * w * .9) + ' ' + f1(T[0], T[1]) +
+    'Q' + f1(m[0] + nx * w * .9, m[1] + ny * w * .9) + ' ' + f1(R[0], R[1]) + 'Z';
+}
+function hojas(px, py, lista, clase) {
+  return lista.map(function (h) { return '<path class="' + clase + '" d="' + hoja(px, py, h[0], h[1], h[2], h[3]) + '"/>'; }).join('');
+}
+function fenixSVG() {
+  // Ala derecha: tres filas de plumas en hoz (la alta es la más larga y curva hacia dentro)
+  const ala = hojas(108, 100, [[112, 56, 9, -8], [126, 52, 9, -8], [140, 44, 8, -7], [154, 34, 8, -6]], 'fxb') +
+    hojas(110, 92, [[36, 54, 10, -10], [52, 76, 10, -14], [68, 84, 10, -14], [84, 76, 9, -12], [100, 62, 9, -10]], 'fxb') +
+    hojas(110, 88, [[24, 70, 12, -14], [34, 96, 13, -20], [44, 118, 13, -26], [54, 122, 13, -26], [64, 114, 12, -24], [74, 102, 12, -20], [84, 90, 11, -16], [94, 76, 11, -13], [104, 62, 10, -11]], 'fxa');
+  const alaIzq = '<g transform="translate(200 0) scale(-1 1)">' + ala + '</g>';
+  const cola = hojas(100, 150, [[150, 40, 12, 0], [165, 54, 12, 0], [180, 70, 12, 0], [195, 54, 12, 0], [210, 40, 12, 0]], 'fxb') +
+    hojas(100, 152, [[168, 34, 8, 0], [192, 34, 8, 0]], 'fxa');
+  const cuerpo = '<path class="fxb" d="M100 64C88 76 85 96 89 116C91 130 96 142 100 156C104 142 109 130 111 116C115 96 112 76 100 64Z"/>' +
+    '<path class="fxc" d="M92 98L100 106L108 98M91 110L100 120L109 110M93 124L100 134L107 124"/>';
+  const cabeza = hojas(103, 48, [[10, 26, 6, -3], [28, 22, 6, -3], [46, 18, 6, -3], [64, 14, 5, -2]], 'fxb') +
+    '<ellipse class="fxa" cx="101" cy="54" rx="7.5" ry="8.5"/><path class="fxa" d="M94 52L82 58L94 60Z"/><circle class="fxe" cx="98.5" cy="51" r="1.7"/>';
+  return '<g transform="translate(0 12)">' + alaIzq + ala + cola + cuerpo + cabeza + '</g>';
+}
+
+// Tres piedras distintas, una por hebra: gema tallada, piedra espiritual engarzada y cristal con runa
+const PIEDRAS = [
+  function () { return '<polygon class="f1" points="-22,-34 22,-34 40,0 22,34 -22,34 -40,0"/><polygon class="f2" points="-12,-18 12,-18 22,0 12,18 -12,18 -22,0"/><path class="lt" d="M-22,-34L-12,-18M22,-34L12,-18M40,0L22,0M22,34L12,18M-22,34L-12,18M-40,0L-22,0"/><polygon class="hl" points="-20,-30 -4,-30 -14,-16 -26,-8"/>'; },
+  function () { return '<ellipse class="f1" rx="33" ry="29"/><ellipse class="f3" rx="22" ry="18" cy="4"/><ellipse class="hl" cx="-12" cy="-12" rx="11" ry="6" transform="rotate(-25 -12 -12)"/><ellipse class="bz" rx="38" ry="34"/><rect class="gf" x="-7" y="-46" width="14" height="10" rx="3"/><rect class="gf" x="-7" y="36" width="14" height="10" rx="3"/>'; },
+  function () { return '<polygon class="f1" points="0,-40 26,-10 26,16 0,40 -26,16 -26,-10"/><polygon class="f3" points="0,-40 0,40 -26,16 -26,-10"/><path class="lt" d="M0,-40L0,40M-26,-10L26,-10M-26,16L26,16"/><path class="ru" d="M-9 -2L0 -14L9 -2L0 10Z"/>'; }
+];
+const POS = [[90, 52, 1], [70, 150, .88], [100, 246, .74]];   // x, y y escala de cada piedra en la cadena
+
+function cadenaSVG(h, i) {
+  const on = !!h.k;
+  let s = '<svg class="cadsvg" viewBox="0 0 260 340" role="group" aria-label="Etapas de la hebra ' + (i + 1) + '">' +
+    '<path class="th" d="M90 0L90 24M90 80C90 112 55 106 70 126M70 174C70 204 112 198 100 224M100 270C98 290 90 302 82 322M100 270C101 292 100 306 102 330M100 270C105 288 113 298 122 316"/>' +
+    '<path class="tw" d="M90 0L90 24M90 80C90 112 55 106 70 126M70 174C70 204 112 198 100 224"/>' +
+    '<path class="fr" d="M100 270C96 286 94 296 88 306M100 270C103 286 106 298 112 306"/>';
+  for (let e = 0; e < 3; e++) {
+    const p = POS[e];
+    let marca = '', mc = '';
+    if (on) {
+      if (h.estado && e === h.etapa) { marca = h.estado === 'exito' ? '✔' : '✘'; mc = h.estado === 'exito' ? 'm-ok' : 'm-mal'; }
+      else if (e < h.etapa) { marca = '✘'; mc = 'm-mal'; }
+      else if (!h.estado && e === h.etapa) { marca = '●'; mc = 'm-ac'; }
+    }
+    s += '<g class="et' + (on ? '' : ' off') + (on && e < h.etapa ? ' pas' : '') + '" data-a="etapa" data-e="' + e + '" role="button" aria-label="' + ETAPAS[e] + '">' +
+      '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')">' + PIEDRAS[i]() +
+      (on && !h.estado && e === h.etapa ? '<ellipse class="anillo" rx="47" ry="42"/>' : '') +
+      (marca ? '<g class="' + mc + '" transform="translate(36 28)"><circle class="mkc" r="11"/><text class="mkt">' + marca + '</text></g>' : '') +
+      '</g><text class="nm" x="' + (p[0] + 54) + '" y="' + (p[1] + 5) + '">' + ETAPAS[e] + '</text></g>';
+  }
+  return s + '</svg>';
+}
+
+/* ═══ Pintado ═══ */
+// Mezcla dos colores #rrggbb (t de 0 a 1)
+function mezcla(a, b, t) {
+  const v = function (c, k) { return parseInt(c.substr(1 + k * 2, 2), 16); };
+  return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(v(a, k) + (v(b, k) - v(a, k)) * t); }).join(',') + ')';
+}
+function dialSVG() {
+  // 14 casillas en círculo: el 0 arriba a la derecha, sube en sentido horario hasta el 13 arriba a la izquierda
+  const cx = 170, cy = 170, R = 140, r1 = 82, r2 = 114, paso = 360 / 14;
+  const pol = function (rad, ang) { const a = (ang - 90) * Math.PI / 180; return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)]; };
+  const css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
+  const c0 = css('--c0'), c1 = css('--c1'), c2 = css('--c2');
+  let s = '<svg viewBox="0 0 340 340" role="group" aria-label="Nivel de amenaza">';
+  for (let n = 0; n <= 13; n++) {
+    const a0 = 6 + n * paso, a1 = a0 + paso - 2, p = [pol(r2, a0), pol(r2, a1), pol(r1, a1), pol(r1, a0)];
+    const t = n / 13, col = t < .5 ? mezcla(c0, c1, t * 2) : mezcla(c1, c2, (t - .5) * 2);
+    s += '<path d="M' + p[0].join(' ') + 'A' + r2 + ' ' + r2 + ' 0 0 1 ' + p[1].join(' ') + 'L' + p[2].join(' ') +
+      'A' + r1 + ' ' + r1 + ' 0 0 0 ' + p[3].join(' ') + 'Z" fill="' + col + '" opacity="' + (n <= E.amenaza ? 1 : .35) + '"/>';
+  }
+  if (esAe()) s += '<g transform="translate(170 168) scale(.58) translate(-100 -122)" opacity=".32" aria-hidden="true">' + fenixSVG() + '</g>';
+  for (let n = 0; n <= 13; n++) {
+    const c = pol(R, 6 + n * paso + (paso - 2) / 2);
+    s += '<g class="nb' + (n === E.amenaza ? ' sel' : '') + '" data-a="nivel" data-n="' + n + '" role="button" aria-label="Amenaza ' + n + '">' +
+      '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="24"/><text x="' + c[0].toFixed(1) + '" y="' + c[1].toFixed(1) + '">' + n + '</text></g>';
+  }
+  s += '<text class="cn" x="170" y="184">' + E.amenaza + '</text><text class="ct" x="170" y="206">NIVEL DE AMENAZA</text></svg>';
+  return s;
+}
+
+function hebraHTML(h, i) {
+  const def = hiloDe(h.k);
+  let opts = '<option value="">— Elige un hilo —</option>';
+  HILOS.forEach(function (q) {
+    const ocupado = E.hilos.some(function (o, j) { return j !== i && o.k === q.k; });
+    opts += '<option value="' + q.k + '"' + (q.k === h.k ? ' selected' : '') + (ocupado ? ' disabled' : '') + '>' + q.n + '</option>';
+  });
+  let cl = 'hebra' + (h.estado === 'exito' ? ' fin-ok' : h.estado === 'fracaso' ? ' fin-mal' : '');
+  let s = '<section class="' + cl + '" data-i="' + i + '"><label class="c">Hebra del destino ' + (i + 1) + '</label>' +
+    '<select data-f="hilo" aria-label="Hilo de la hebra ' + (i + 1) + '">' + opts + '</select>';
+  if (esAe()) s += cadenaSVG(h, i);
+  else {
+    s += '<div class="cadena">';
+    for (let e = 0; e < 3; e++) {
+      let marca = '', mc = '';
+      if (h.k) {
+        if (h.estado && e === h.etapa) { marca = h.estado === 'exito' ? '✔' : '✘'; mc = h.estado === 'exito' ? 'ok' : 'mal'; }
+        else if (e < h.etapa) { marca = '✘'; mc = 'mal'; }
+        else if (!h.estado && e === h.etapa) { marca = '●'; mc = 'ac'; }
+      }
+      s += '<button type="button" class="ov' + (h.k && !h.estado && e === h.etapa ? ' act' : '') + (h.k && e < h.etapa ? ' pas' : '') +
+        '" data-a="etapa" data-e="' + e + '"' + (h.k ? '' : ' disabled') + ' aria-label="' + ETAPAS[e] + '">' + ETAPAS[e] +
+        (marca ? '<span class="m ' + mc + '">' + marca + '</span>' : '') + '</button>';
+    }
+    s += '</div>';
+  }
+  if (!def) return s + '<div class="obj fin">Elige el hilo que te ha salido en la tirada de 3D6.</div></section>';
+  const et = def.e[h.etapa];
+  if (h.estado) {
+    s += '<div class="obj fin"><b>' + (h.estado === 'exito' ? '✔ Hilo cumplido en «' + ETAPAS[h.etapa] + '»' : '✘ Hilo fracasado') + '</b>' +
+      (h.estado === 'exito' ? 'La Amenaza bajó ' + QUITA[h.etapa] + ' y una unidad no destruida ganó 3 PX.' : 'Ya no se puede completar.') + '</div>';
+  } else {
+    s += '<div class="obj"><b>' + ETAPAS[h.etapa] + ': ' + et.n + '</b>' + et.t +
+      '<div class="q">Si lo cumples, la Amenaza baja ' + QUITA[h.etapa] + (h.etapa === 2 ? '. Si fallas, este hilo fracasa.' : '. Si fallas, pasa a «' + ETAPAS[h.etapa + 1] + '».') + '</div></div>' +
+      '<div class="acc"><button type="button" class="ok" data-a="exito">✔ Cumplido</button><button type="button" class="mal" data-a="fallo">✘ Fallado</button></div>';
+  }
+  // Las tres etapas del hilo, plegadas, para consultarlas
+  s += '<div class="etapas"><details><summary>Ver las 3 etapas de este hilo</summary>';
+  def.e.forEach(function (x, k) { s += '<p><b>' + ETAPAS[k] + ' · ' + x.n + '.</b> ' + x.t + '</p>'; });
+  return s + '</details></div></section>';
+}
+
+function resultadosHTML() {
+  const r = RESULTADOS.filter(function (x) { return E.amenaza <= x.max; })[0];
+  let s = '<div class="tarj"><h2>Resultados</h2><div class="res"><h3>Amenaza ' + E.amenaza + ': ' + r.n + '</h3><ul>';
+  r.l.forEach(function (x) { s += '<li>' + x + '</li>'; });
+  return s + '</ul></div><div class="acc"><button type="button" class="prim" data-a="cerrar">He aplicado las recompensas: terminar</button></div>' +
+    '<div class="sub" style="margin:8px 0 0">Tu fuerza deja de guiar el destino hasta que decidas empezar otra vez.</div></div>';
+}
+
+function pintar() {
+  const app = document.getElementById('app');
+  if (!E.guiando) {
+    app.innerHTML = '<div class="tarj vacio"><svg class="fx-v solo-ae" viewBox="-20 0 240 245" aria-hidden="true">' + fenixSVG() + '</svg><p>Tu fuerza no está guiando el destino. Para empezar, si lleva unidades Asuryani o Arlequines, la Amenaza se pone en 1 y obtienes 3 hilos con 3D6 (sin repetir).</p>' +
+      '<button type="button" class="prim" data-a="empezar">Empezar a guiar el destino</button></div>';
+    return;
+  }
+  let s = '<div class="hebras">';
+  E.hilos.forEach(function (h, i) { s += hebraHTML(h, i); });
+  s += '</div>';
+  if (terminados()) s += resultadosHTML();
+  s += '<div class="tarj"><h2>Nivel de amenaza</h2><div class="amenaza"><div class="dial" id="dial">' + dialSVG() + '</div>' +
+    '<div class="lado"><div class="fila"><button type="button" data-a="amen" data-d="-1" aria-label="Bajar amenaza">− 1</button>' +
+    '<button type="button" data-a="amen" data-d="1" aria-label="Subir amenaza">+ 1</button></div>' +
+    (E.amenaza >= 10 && E.amenaza < AMENAZA_MAX ? '<p class="peligro">Cuidado: a 13 todos los hilos fracasan.</p>' : '') +
+    (E.amenaza >= AMENAZA_MAX ? '<p class="peligro">Amenaza al máximo: todos los hilos han fracasado.</p>' : '') +
+    '<div class="fila" style="margin-top:10px"><button type="button" data-a="reiniciar">Reiniciar el destino</button></div>' +
+    '</div></div></div>';
+  app.innerHTML = s;
+}
+
+/* ═══ Eventos ═══ */
+document.getElementById('app').addEventListener('click', function (ev) {
+  const b = ev.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, hb = b.closest('.hebra'), i = hb ? parseInt(hb.dataset.i, 10) : -1, h = i >= 0 ? E.hilos[i] : null;
+  if (a === 'empezar') jugada(function () { E.guiando = true; E.amenaza = 1; E.hilos = [hiloVacio(), hiloVacio(), hiloVacio()]; }, 'Empiezas a guiar el destino: Amenaza 1. Elige tus 3 hilos.');
+  else if (a === 'etapa' && h && h.k) jugada(function () { h.etapa = parseInt(b.dataset.e, 10); h.estado = ''; }, 'Etapa corregida a mano: ' + ETAPAS[parseInt(b.dataset.e, 10)] + '.');
+  else if (a === 'exito' && h) jugada(function () { const q = QUITA[h.etapa]; h.estado = 'exito'; E.amenaza = Math.max(0, E.amenaza - q); },
+    '✔ Hilo cumplido: la Amenaza baja ' + QUITA[h.etapa] + ' y una unidad no destruida de tu ejército gana 3 PX.');
+  else if (a === 'fallo' && h) {
+    jugada(function () { if (h.etapa < 2) h.etapa++; else h.estado = 'fracaso'; },
+      h.etapa < 2 ? 'Hilo fallado: pasa a «' + ETAPAS[h.etapa + 1] + '».' : 'Hilo fallado en Deshilacharse: fracasa.', 'warn');
+  }
+  else if (a === 'nivel') { const n = parseInt(b.dataset.n, 10); jugada(function () { E.amenaza = n; }, 'Amenaza puesta a ' + n + '.'); }
+  else if (a === 'amen') { const d = parseInt(b.dataset.d, 10); jugada(function () { E.amenaza = entero(E.amenaza + d, 0, AMENAZA_MAX); }, 'Amenaza: ' + entero(E.amenaza + d, 0, AMENAZA_MAX) + '.'); }
+  else if (a === 'cerrar') jugada(function () { E.guiando = false; E.hilos = [hiloVacio(), hiloVacio(), hiloVacio()]; }, 'Has terminado de guiar el destino.');
+  else if (a === 'reiniciar') { if (confirm('¿Reiniciar el destino? Se borran los hilos y la Amenaza (no se puede deshacer).')) jugada(function () { E.guiando = false; E.amenaza = 0; E.hilos = [hiloVacio(), hiloVacio(), hiloVacio()]; }, 'Destino reiniciado.'); }
+});
+document.getElementById('app').addEventListener('change', function (ev) {
+  const t = ev.target; if (t.dataset.f !== 'hilo') return;
+  const h = E.hilos[parseInt(t.closest('.hebra').dataset.i, 10)];
+  jugada(function () { h.k = t.value; h.etapa = 0; h.estado = ''; }, t.value ? 'Hilo elegido: ' + hiloDe(t.value).n + '.' : 'Hebra vacía.');
+});
+// Texto libre: se guarda al teclear, sin repintar
+[['i-jug', 'jugador'], ['i-fuerza', 'fuerza'], ['i-notas', 'notas']].forEach(function (p) {
+  document.getElementById(p[0]).addEventListener('input', function (ev) { E[p[1]] = ev.target.value; guardar(); });
+});
+
+/* ═══ Copia de seguridad ═══ */
+function pintarCopia() {
+  const el = document.getElementById('t-copia');
+  if (!E.ultimaCopia) { el.textContent = 'Aún no has exportado ninguna copia.'; return; }
+  const dias = Math.max(0, Math.floor((Date.now() - new Date(E.ultimaCopia).getTime()) / 86400000));
+  el.textContent = 'Última copia: ' + (dias === 0 ? 'hoy' : dias === 1 ? 'ayer' : 'hace ' + dias + ' días') + '.';
+}
+document.getElementById('b-exp').addEventListener('click', function () {
+  E.ultimaCopia = new Date().toISOString(); guardar(); pintarCopia();
+  const blob = new Blob([JSON.stringify({ app: 'w40k-destino-aeldari', version: 1, datos: E }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'destino-aeldari-' + E.ultimaCopia.slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+document.getElementById('b-imp').addEventListener('click', function () { document.getElementById('f-imp').click(); });
+document.getElementById('f-imp').addEventListener('change', function (ev) {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = function () {
+    try {
+      const j = JSON.parse(rd.result);
+      if (!j || j.app !== 'w40k-destino-aeldari' || !j.datos) { alert('Ese archivo no es una copia de Destino Aeldari.'); return; }
+      if (!confirm('Importar reemplaza todo lo que tienes ahora. ¿Seguir?')) return;
+      jugada(function () { E = normalizar(j.datos); }, 'Copia importada.');
+      document.getElementById('i-jug').value = E.jugador; document.getElementById('i-fuerza').value = E.fuerza; document.getElementById('i-notas').value = E.notas;
+      pintarCopia();
+    } catch (e) { alert('No se pudo leer el archivo.'); }
+  };
+  rd.readAsText(f);
+});
+
+/* ═══ Tema: 4 opciones. Se guarda en su propia clave; si no hay, se usa la de las fichas (claro/oscuro) ═══ */
+const raiz = document.documentElement, CLAVE_TEMA_D = 'w40k_destino_tema', TEMAS = ['oscuro', 'claro', 'aeldari-azul', 'aeldari-claro', 'aeldari', 'marfil'];
+function ponerTema(t) {
+  if (TEMAS.indexOf(t) < 0) t = 'oscuro';
+  if (t === 'oscuro') delete raiz.dataset.tema; else raiz.dataset.tema = t;
+  if (t.indexOf('aeldari') === 0 || t === 'marfil') raiz.dataset.ae = '1'; else delete raiz.dataset.ae;
+  document.getElementById('s-tema').value = t;
+}
+try {
+  const g = localStorage.getItem(CLAVE_TEMA_D) || localStorage.getItem(CLAVE_TEMA);
+  ponerTema(g);
+} catch (e) { ponerTema('oscuro'); }
+document.getElementById('s-tema').addEventListener('change', function (ev) {
+  ponerTema(ev.target.value);
+  try { localStorage.setItem(CLAVE_TEMA_D, ev.target.value); } catch (e) { /* sin almacenamiento */ }
+  pintar();
+});
+
+/* ═══ Arranque ═══ */
+cargar(); document.getElementById('fx-h').innerHTML = fenixSVG(); pintar(); pintarCopia();
+document.getElementById('i-jug').value = E.jugador;
+document.getElementById('i-fuerza').value = E.fuerza;
+document.getElementById('i-notas').value = E.notas;
+</script>
+</body>
+</html>
