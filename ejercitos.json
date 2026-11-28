@@ -1,0 +1,1543 @@
+{
+  "app": "w40k-lanzador-v6",
+  "version": 1,
+  "fecha": "2026-11-15T19:12:18.614Z",
+  "ejercitos": {
+    "mwf7upz0ufq2": {
+      "id": "mwf7upz0ufq2",
+      "nombre": "Ejército de Leo",
+      "faccion": "Aeldari",
+      "unidades": [
+        {
+          "id": "mwghfs88zxu4",
+          "nombre": "Vidente",
+          "R": 3,
+          "S": 6,
+          "inv": 4,
+          "heridas": 4,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Vidente",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwghfs893d4r",
+              "modelos": [
+                {
+                  "id": "mwghfs89oodg",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwghhxsa8906",
+                  "nombre": "Tormenta ancestral",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "D6",
+                  "F": 6,
+                  "FP": -2,
+                  "D": "D3",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwghhxsa5ddi",
+                  "nombre": "Pistola shuriken",
+                  "tipo": "dist",
+                  "hab": 2,
+                  "A": "1",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwghikletkjg",
+                  "nombre": "Filo brujo",
+                  "tipo": "cc",
+                  "hab": 2,
+                  "A": "2",
+                  "F": 3,
+                  "FP": 0,
+                  "D": "2",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwghlt4qn4xs",
+          "nombre": "Guardianes de asalto",
+          "R": 3,
+          "S": 4,
+          "inv": 5,
+          "heridas": 1,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Guardianes de asalto",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwghlt4q6bpx",
+              "modelos": [
+                {
+                  "id": "mwghlt4qiyr3",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4qz0id",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4qbftr",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4qfudg",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4qvon1",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4qf53r",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4q0ih7",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4q5jvs",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4qduh9",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghlt4qh2ih",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwghmw9xjcha",
+                  "nombre": "Pistola shuriken",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwghmw9x652y",
+                  "nombre": "Lanzallamas",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "D6",
+                  "F": 4,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": true,
+                  "auto": {
+                    "ignCob": true,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwghnsauvrxh",
+                  "nombre": "Rifle fundidor",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 8,
+                  "FP": -4,
+                  "D": "D6",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwghobxlfkcu",
+                  "nombre": "Arma cuerpo a cuerpo",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 3,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwghoudqozst",
+                  "nombre": "Espada de energía",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 4,
+                  "FP": -2,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwghpoebykze",
+          "nombre": "Guardianes de defensa",
+          "R": 3,
+          "S": 4,
+          "inv": 0,
+          "heridas": 1,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Guardianes de defensa",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwghpoeb885f",
+              "modelos": [
+                {
+                  "id": "mwghpoeblse3",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebeefx",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebyla6",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebdn8v",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebun5v",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebllpg",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebsymn",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebedbs",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoeb1de8",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghpoebpgn2",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwghqb52ue25",
+                  "nombre": "Catapulta shuriken",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwghqb52atwf",
+                  "nombre": "Cañón shuriken",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "3",
+                  "F": 6,
+                  "FP": -1,
+                  "D": "2",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": true,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwghqw3vo3ut",
+                  "nombre": "Arma cuerpo a cuerpo",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 3,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwghwqav65pw",
+          "nombre": "Araña de la desformidad",
+          "R": 3,
+          "S": 3,
+          "inv": 5,
+          "heridas": 1,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Araña de la desformidad",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": true,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwghwqav9ats",
+              "modelos": [
+                {
+                  "id": "mwghwqavd9q0",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghwqav9jmw",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghwqava9dj",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghwqavlhff",
+                  "vivo": true
+                },
+                {
+                  "id": "mwghwqavupe7",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwghxb6ifuxt",
+                  "nombre": "Rifle monofilamento",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "D6",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": true
+                },
+                {
+                  "id": "mwghxb6io4je",
+                  "nombre": "Tejemuertes",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "D6",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": true,
+                  "auto": {
+                    "ignCob": true,
+                    "repHer": true,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwghxmsqoba1",
+                  "nombre": "Arma cuerpo a cuerpo",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 3,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwghyc0tpft3",
+                  "nombre": "Filos de energía",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "5",
+                  "F": 4,
+                  "FP": -2,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": true,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": true,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgi0t4dve3v",
+          "nombre": "Filos espectrales",
+          "R": 6,
+          "S": 2,
+          "inv": 4,
+          "heridas": 3,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Hacha espectral",
+              "tipo": "cc",
+              "hab": 4,
+              "A": "3",
+              "F": 7,
+              "FP": -2,
+              "D": "2",
+              "rafaga": false,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgi0t4d8b8v",
+              "modelos": [
+                {
+                  "id": "mwgi0t4dlqcj",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi0t4ddkuh",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi0t4dduzw",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi0t4dfg99",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi0t4dcdy9",
+                  "vivo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgi3ebi9fxj",
+          "nombre": "Señor espectral",
+          "R": 10,
+          "S": 2,
+          "inv": 0,
+          "heridas": 10,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Señor espectral",
+              "tipo": "dist",
+              "hab": 4,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgi3ebij4c3",
+              "modelos": [
+                {
+                  "id": "mwgi3ebj3ijx",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgi3vse6ap6",
+                  "nombre": "Catapulta shuriken x2",
+                  "tipo": "dist",
+                  "hab": 4,
+                  "A": "2",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgi3vsfh3t3",
+                  "nombre": "Cañón shuriken",
+                  "tipo": "dist",
+                  "hab": 4,
+                  "A": "3",
+                  "F": 6,
+                  "FP": -1,
+                  "D": "2",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": true,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgi581fy2o6",
+                  "nombre": "Espectrofilo barrido x2",
+                  "tipo": "cc",
+                  "hab": 4,
+                  "A": "4",
+                  "F": 7,
+                  "FP": -2,
+                  "D": "2",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgi5rwftkco",
+                  "nombre": "Espectrofilo golpe",
+                  "tipo": "dist",
+                  "hab": 4,
+                  "A": "4",
+                  "F": 10,
+                  "FP": -3,
+                  "D": "D6+1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgi7xk9mo46",
+          "nombre": "Vengadores implacables",
+          "R": 3,
+          "S": 4,
+          "inv": 5,
+          "heridas": 1,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Vengadores implacables",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgi7xk9v93s",
+              "modelos": [
+                {
+                  "id": "mwgi7xk9lsei",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi7xk9y67t",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi7xk97ibx",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi7xk9jhek",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgi7xk9jind",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgi8whq3j0h",
+                  "nombre": "Catapulta shuriken",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "4",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgi8whqrcvc",
+                  "nombre": "Pistola shuriken",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgiaelq1nzq",
+                  "nombre": "Arma cuerpo a cuerpo",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 3,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgiazmhphz0",
+                  "nombre": "Archa de energía",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "3",
+                  "F": 5,
+                  "FP": -3,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgifq6lncrw",
+          "nombre": "Espectros aullantes",
+          "R": 3,
+          "S": 4,
+          "inv": 0,
+          "heridas": 1,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Espectros aullantes",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgifq6lzgjj",
+              "modelos": [
+                {
+                  "id": "mwgifq6lucnj",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgifq6lhncr",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgifq6lpxvp",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgifq6l8rio",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgifq6l74xp",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgilt8wabjv",
+                  "nombre": "Pistola shuriken",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 4,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgilt8wshit",
+                  "nombre": "Verdugo antiinfanteria 3+",
+                  "tipo": "cc",
+                  "hab": 2,
+                  "A": "3",
+                  "F": 6,
+                  "FP": -3,
+                  "D": "3",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgimoa14r7i",
+                  "nombre": "Filo de espectro antiinfanteria 3+",
+                  "tipo": "cc",
+                  "hab": 2,
+                  "A": "2",
+                  "F": 4,
+                  "FP": -2,
+                  "D": "2",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgipc62taq2",
+          "nombre": "Jinetes del viento",
+          "R": 4,
+          "S": 4,
+          "inv": 6,
+          "heridas": 2,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Jinetes del viento",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": true,
+                "devast": false
+              },
+              "id": "mwgipc62yey0",
+              "modelos": [
+                {
+                  "id": "mwgipc62sm2d",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgipc6208kf",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgipc62y4bm",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgipc62kksi",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgipc628c26",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgipc62bxgk",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgipsk3ivp5",
+                  "nombre": "Cañón shuriken",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "3",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "2",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgipsk3wezw",
+                  "nombre": "Arma cuerpo a cuerpo",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "3",
+                  "F": 3,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mwgiqtubmwfc": {
+      "id": "mwgiqtubmwfc",
+      "nombre": "Salamandras",
+      "faccion": "Marines espaciales",
+      "unidades": [
+        {
+          "id": "mwgit59r4h1i",
+          "nombre": "Vulkan",
+          "R": 5,
+          "S": 2,
+          "inv": 4,
+          "heridas": 5,
+          "fnp": 6,
+          "grupos": [
+            {
+              "nombre": "Vulkan",
+              "tipo": "dist",
+              "hab": 2,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgit59rqmrg",
+              "modelos": [
+                {
+                  "id": "mwgit59rppwz",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgj4h9vxelr",
+                  "nombre": "Pistola Bólter",
+                  "tipo": "dist",
+                  "hab": 2,
+                  "A": "1",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgj4h9xsl8t",
+                  "nombre": "Guantele Forja (a mano)",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 6,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": true,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgj55rw8jyo",
+                  "nombre": "Lanza de Vulkan",
+                  "tipo": "cc",
+                  "hab": 2,
+                  "A": "6",
+                  "F": 7,
+                  "FP": -2,
+                  "D": "2",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgj6uk6jq0b",
+          "nombre": "Infernus (área)",
+          "R": 5,
+          "S": 3,
+          "inv": 0,
+          "heridas": 2,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Infernus (área)",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgj6uk6lf7q",
+              "modelos": [
+                {
+                  "id": "mwgj6uk70dcs",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7uiwz",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7c96f",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7ztpn",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7ru22",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7g78s",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7rpdd",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7xbqj",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk78au6",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj6uk7kwh8",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgj7ea1mtuh",
+                  "nombre": "Piroblaster",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "3",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": true
+                },
+                {
+                  "id": "mwgj7ea1nuok",
+                  "nombre": "Pistola bolter",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgj7t0vfgpi",
+                  "nombre": "Puños ceramitas",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "3",
+                  "F": 5,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgj8xpubox5",
+          "nombre": "Intercesores de asalto con propulsores",
+          "R": 5,
+          "S": 3,
+          "inv": 0,
+          "heridas": 2,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Intercesores de asalto con propulsores",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgj8xpudz1t",
+              "modelos": [
+                {
+                  "id": "mwgj8xpua6co",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj8xpukafj",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj8xpu6jx5",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj8xpuberc",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgj8xpufz59",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgj9rxnkhq8",
+                  "nombre": "Pistola bolter pesada",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgj9rxn8tfv",
+                  "nombre": "Espada sierra",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "4",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgjbnin2gws",
+          "nombre": "Erradicadores",
+          "R": 6,
+          "S": 3,
+          "inv": 0,
+          "heridas": 3,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Erradicadores",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgjbninjdks",
+              "modelos": [
+                {
+                  "id": "mwgjbnin5h7x",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgjbninfu3u",
+                  "vivo": true
+                },
+                {
+                  "id": "mwgjbnin1bc2",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgjcj3aav2h",
+                  "nombre": "Fusil de fusion (2+ 12 vehículos)",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 10,
+                  "FP": -3,
+                  "D": "D3+2",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgjcj3axlux",
+                  "nombre": "Cañón de fusion",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 10,
+                  "FP": -3,
+                  "D": "D3+2",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgjct57e6z7",
+                  "nombre": "Pistola bolter",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgjd8bts249",
+                  "nombre": "Puños ceramitas",
+                  "tipo": "cc",
+                  "hab": 3,
+                  "A": "3",
+                  "F": 5,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgjf9d9ycgi",
+          "nombre": "Ballestas dreadnought",
+          "R": 10,
+          "S": 2,
+          "inv": 0,
+          "heridas": 12,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Ballestas dreadnought",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgjf9d9fmca",
+              "modelos": [
+                {
+                  "id": "mwgjf9d9dvgf",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgjg950znvk",
+                  "nombre": "Lanza misiles fragmen (a mano)",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "1",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgjg9500s3r",
+                  "nombre": "Lanza misiles perforante (a mano)",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 10,
+                  "FP": -2,
+                  "D": "D3",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgjgp22hm42",
+                  "nombre": "Cañón laser a mano",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 12,
+                  "FP": -3,
+                  "D": "D3",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgjhff9s4p2",
+                  "nombre": "Bolter tormenta (a mano)",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgji8kcnxd0",
+                  "nombre": "Pies blindados",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "5",
+                  "F": 7,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mwgjj69d3myh",
+          "nombre": "Rhino",
+          "R": 9,
+          "S": 3,
+          "inv": 0,
+          "heridas": 10,
+          "fnp": 0,
+          "grupos": [
+            {
+              "nombre": "Rhino",
+              "tipo": "dist",
+              "hab": 3,
+              "auto": {
+                "ignCob": false,
+                "repHer": false,
+                "sus": false,
+                "susX": 1,
+                "letal": false,
+                "devast": false
+              },
+              "id": "mwgjj69dk609",
+              "modelos": [
+                {
+                  "id": "mwgjj69dg25e",
+                  "vivo": true
+                }
+              ],
+              "perfiles": [
+                {
+                  "id": "mwgjjyyystah",
+                  "nombre": "Bolter tormenta",
+                  "tipo": "dist",
+                  "hab": 3,
+                  "A": "2",
+                  "F": 5,
+                  "FP": -1,
+                  "D": "1",
+                  "rafaga": false
+                },
+                {
+                  "id": "mwgjjyyys6vp",
+                  "nombre": "Misil cazador a mano",
+                  "tipo": "dist",
+                  "hab": 2,
+                  "A": "1",
+                  "F": 14,
+                  "FP": -3,
+                  "D": "D3",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                },
+                {
+                  "id": "mwgjkpjfa15n",
+                  "nombre": "Orugas blindadas",
+                  "tipo": "cc",
+                  "hab": 4,
+                  "A": "3",
+                  "F": 6,
+                  "FP": 0,
+                  "D": "1",
+                  "rafaga": false,
+                  "auto": {
+                    "ignCob": false,
+                    "repHer": false,
+                    "sus": false,
+                    "susX": 1,
+                    "letal": false,
+                    "devast": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
